@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scrollbar-width:none; -ms-overflow-style:none; }
+  html { scrollbar-width:none; -ms-overflow-style:none; scroll-behavior:smooth; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; width:0; height:0; }
   body { background:#08090a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:32px 18px; font-size:14px; overflow-x:hidden; position:relative; }
   .bg { position:fixed; inset:0; z-index:-1; pointer-events:none; background: linear-gradient(120deg, #08090a 0%, #0a1410 25%, #0a0f1a 50%, #120a1a 75%, #08090a 100%); background-size: 300% 300%; animation: flow 12s ease-in-out infinite alternate; }
@@ -20,8 +20,8 @@
   .lang { display:flex; gap:2px; border:1px solid #1c1c1c; border-radius:9px; padding:3px; font-size:0.72em; }
   .lang a { color:#666; text-decoration:none; padding:4px 10px; border-radius:6px; cursor:pointer; }
   .lang a.active { background:#1a1a1a; color:#fff; }
-  .hero { display:flex; gap:18px; align-items:center; margin-bottom:26px; }
-  .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; box-shadow:0 0 24px rgba(74,222,128,0.45), 0 0 50px rgba(96,165,250,0.2); animation:glow 3s ease-in-out infinite alternate; }
+  .hero { display:flex; gap:18px; align-items:center; margin-bottom:26px; position:relative; }
+  .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; box-shadow:0 0 24px rgba(74,222,128,0.45), 0 0 50px rgba(96,165,250,0.2); animation:glow 3s ease-in-out infinite alternate; cursor:pointer; position:relative; user-select:none; }
   @keyframes glow { 0% { box-shadow:0 0 18px rgba(74,222,128,0.35), 0 0 40px rgba(96,165,250,0.15); } 100% { box-shadow:0 0 28px rgba(74,222,128,0.65), 0 0 60px rgba(96,165,250,0.3); } }
   .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.3s; }
   .hero-text .small { color:#555; font-size:0.72em; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px; }
@@ -45,10 +45,24 @@
   .post h3 span { color:#555; font-weight:400; }
   .post p { color:#8a8a8a; font-size:0.84em; line-height:1.6; }
   footer { margin-top:40px; padding-top:18px; border-top:1px solid #161616; color:#444; font-size:0.7em; text-align:center; letter-spacing:1px; }
+  footer .upd { color:#333; font-size:0.9em; margin-top:4px; display:block; }
   .reveal { opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
   .reveal.visible { opacity:1; transform:translateY(0); }
   @keyframes fadeIn { to { opacity:1; } }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+
+  /* ПАСХАЛКА */
+  #egg { position:fixed; inset:0; z-index:9999; background:#000; display:none; align-items:center; justify-content:center; overflow:hidden; font-family:'JetBrains Mono', monospace; }
+  #egg.active { display:flex; }
+  #egg-img-eye, #egg-img-sil { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.3s; }
+  #egg-img-eye.show, #egg-img-sil.show { opacity:1; }
+  #egg-text { position:absolute; color:#fff; font-size:1.6em; letter-spacing:4px; text-transform:uppercase; z-index:2; animation:eggBlink 0.6s step-end infinite; }
+  @keyframes eggBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+  #egg-white { position:absolute; inset:0; background:#fff; z-index:3; opacity:0; pointer-events:none; }
+  #egg-white.flash { animation:eggWhite 0.4s ease; }
+  @keyframes eggWhite { 0% { opacity:0; } 50% { opacity:1; } 100% { opacity:0; } }
+  #egg-red { position:absolute; inset:0; background:#d40000; z-index:1; opacity:0; transition:opacity 0.1s; }
+  #egg-red.show { opacity:1; }
 </style>
 </head>
 <body>
@@ -63,7 +77,7 @@
   </header>
 
   <div class="hero reveal">
-    <div class="avatar-wrap">
+    <div class="avatar-wrap" id="avatar-wrap" onclick="countClick()">
       <img src="avatar.png" class="avatar" alt="avatar">
     </div>
     <div class="hero-text">
@@ -138,8 +152,19 @@
 
   <footer class="reveal">
     cmertnuc · 2027
+    <span class="upd" id="upd">обновлено: 02.01.2027</span>
   </footer>
 </div>
+
+<!-- ПАСХАЛКА -->
+<div id="egg">
+  <div id="egg-red"></div>
+  <img id="egg-img-eye" src="eye.png" alt="">
+  <img id="egg-img-sil" src="silhouette.png" alt="">
+  <div id="egg-text">ВАС ЗАМЕТИЛИ</div>
+  <div id="egg-white"></div>
+</div>
+<audio id="egg-audio" src="sound.mp3" preload="auto"></audio>
 
 <script>
 function setLang(lang) {
@@ -162,23 +187,74 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// онлайн-счётчик: 1–9, редко 10, иногда 0–1
+// онлайн-счётчик
 const onlineEl = document.getElementById('online-count');
 let current = 5;
 function updateOnline() {
-  // случайное блуждание
   const delta = Math.random() < 0.35 ? -1 : 1;
   current += delta;
   if (current < 0) current = 0;
   if (current > 10) current = 9;
-  // редко падает до 0-1
   if (Math.random() < 0.08) current = Math.random() < 0.5 ? 0 : 1;
-  // редко до 10
   if (Math.random() < 0.05) current = 10;
   onlineEl.textContent = current;
 }
 updateOnline();
 setInterval(updateOnline, 3500);
+
+// дата
+const upd = document.getElementById('upd');
+const now = new Date();
+const dd = String(now.getDate()).padStart(2,'0');
+const mm = String(now.getMonth()+1).padStart(2,'0');
+const yyyy = now.getFullYear();
+upd.textContent = 'обновлено: ' + dd + '.' + mm + '.' + yyyy;
+
+// ======= ПАСХАЛКА =======
+let clicks = 0;
+let clickTimer = null;
+function countClick() {
+  clicks++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => { clicks = 0; }, 1500);
+  if (clicks === 5) {
+    clicks = 0;
+    startEgg();
+  }
+}
+
+function startEgg() {
+  const egg = document.getElementById('egg');
+  const eye = document.getElementById('egg-img-eye');
+  const sil = document.getElementById('egg-img-sil');
+  const red = document.getElementById('egg-red');
+  const white = document.getElementById('egg-white');
+  const audio = document.getElementById('egg-audio');
+
+  egg.classList.add('active');
+  try { audio.currentTime = 0; audio.play(); } catch(e) {}
+
+  // 1. глаз
+  eye.classList.add('show');
+  setTimeout(() => {
+    // 2. красная вспышка + силуэт
+    red.classList.add('show');
+    eye.classList.remove('show');
+    sil.classList.add('show');
+  }, 2200);
+
+  // 3. белая вспышка
+  setTimeout(() => { white.classList.add('flash'); }, 4000);
+  setTimeout(() => { white.classList.remove('flash'); }, 4500);
+
+  // конец
+  setTimeout(() => {
+    egg.classList.remove('active');
+    red.classList.remove('show');
+    sil.classList.remove('show');
+    try { audio.pause(); } catch(e) {}
+  }, 5500);
+}
 </script>
 </body>
 </html>
