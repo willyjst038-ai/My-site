@@ -201,27 +201,25 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 const onlineEl = document.getElementById('online-count');
-let current = 2;
+let current = parseInt(localStorage.getItem('online') || '2', 10);
+if (isNaN(current) || current < 0 || current > 10) current = 2;
+onlineEl.textContent = current;
+
 function pickOnline() {
   const r = Math.random();
   if (r < 0.25) return Math.random() < 0.5 ? 0 : 1;
   if (r < 0.55) return Math.random() < 0.5 ? 1 : 2;
   if (r < 0.80) return Math.random() < 0.5 ? 2 : 4;
   if (r < 0.94) return Math.random() < 0.5 ? 4 : 6;
-  return Math.floor(Math.random() * 5) + 6; // 6..10
+  return Math.floor(Math.random() * 5) + 6;
 }
 function updateOnline() {
   const r = Math.random();
-  if (r < 0.25) {
-    current = pickOnline();
-  } else if (r < 0.4) {
-    current = Math.max(0, current - 1);
-  } else {
-    // чаще всего просто держится тем же
-  }
+  if (r < 0.25) current = pickOnline();
+  else if (r < 0.4) current = Math.max(0, current - 1);
+  localStorage.setItem('online', String(current));
   onlineEl.textContent = current;
 }
-updateOnline();
 setInterval(updateOnline, 7000);
 
 const upd = document.getElementById('upd');
