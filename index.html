@@ -51,7 +51,7 @@
   @keyframes fadeIn { to { opacity:1; } }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
 
-  /* МУЗЫКА (компактный блок) */
+  /* МУЗЫКА */
   .music { position:relative; border:1px solid #161616; border-radius:16px; padding:18px 20px; margin:18px 0 24px; background:#0d0d0d; overflow:hidden; }
   .music::before { content:""; position:absolute; inset:-2px; background: conic-gradient(from 0deg, rgba(74,222,128,0.0), rgba(74,222,128,0.15), rgba(96,165,250,0.15), rgba(168,85,247,0.12), rgba(74,222,128,0.0)); animation: spin 8s linear infinite; z-index:0; opacity:0.5; filter: blur(20px); }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -61,13 +61,10 @@
   .music-cover img { width:100%; height:100%; object-fit:cover; }
   .music-info .track { color:#fff; font-size:1.05em; font-weight:700; margin-bottom:2px; }
   .music-row { display:flex; align-items:center; gap:14px; }
-  .music-play { width:44px; height:44px; border-radius:50%; background:#1f1f1f; border:none; color:#fff; cursor:pointer; font-size:1.1em; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .music-play { width:44px; height:44px; border-radius:50%; background:#1f1f1f; border:none; color:#fff; cursor:pointer; font-size:0.9em; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family:'JetBrains Mono', monospace; }
   .music-progress { display:flex; align-items:center; gap:10px; font-size:0.7em; color:#666; flex:1; }
-  .music-bar { flex:1; height:2px; background:#222; border-radius:1px; position:relative; }
+  .music-bar { flex:1; height:2px; background:#222; border-radius:1px; position:relative; cursor:pointer; }
   .music-bar-fill { width:0%; height:100%; background:#4ade80; border-radius:1px; }
-  .music-vol { display:flex; align-items:center; gap:8px; color:#666; font-size:0.72em; margin-top:12px; }
-  .music-vol .vol-bar { flex:1; height:2px; background:#222; border-radius:1px; position:relative; }
-  .music-vol .vol-fill { width:50%; height:100%; background:#4ade80; border-radius:1px; }
 </style>
 </head>
 <body>
@@ -134,14 +131,10 @@
       <div class="music-row">
         <button class="music-play" id="music-play">▶</button>
         <div class="music-progress">
-          <span>0:00</span>
-          <div class="music-bar"><div class="music-bar-fill" id="music-fill"></div></div>
+          <span id="music-cur">0:00</span>
+          <div class="music-bar" id="music-bar"><div class="music-bar-fill" id="music-fill"></div></div>
           <span id="music-dur">0:32</span>
         </div>
-      </div>
-      <div class="music-vol">
-        <span>🔊</span>
-        <div class="vol-bar"><div class="vol-fill"></div></div>
       </div>
     </div>
   </div>
@@ -227,26 +220,39 @@ const mm = String(now.getMonth()+1).padStart(2,'0');
 const yyyy = now.getFullYear();
 upd.textContent = 'обновлено: ' + dd + '.' + mm + '.' + yyyy;
 
+// плеер
 const audio = document.getElementById('music-audio');
 const playBtn = document.getElementById('music-play');
 const fill = document.getElementById('music-fill');
 const durEl = document.getElementById('music-dur');
+const curEl = document.getElementById('music-cur');
+const bar = document.getElementById('music-bar');
+
+function fmt(sec) {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ':' + String(s).padStart(2,'0');
+}
+
 playBtn.addEventListener('click', () => {
-  if (audio.paused) { audio.play(); playBtn.textContent = '⏸'; }
+  if (audio.paused) { audio.play(); playBtn.textContent = '❚❚'; }
   else { audio.pause(); playBtn.textContent = '▶'; }
 });
 audio.addEventListener('loadedmetadata', () => {
-  if (audio.duration) {
-    const m = Math.floor(audio.duration / 60);
-    const s = Math.floor(audio.duration % 60);
-    durEl.textContent = m + ':' + String(s).padStart(2,'0');
-  }
+  if (audio.duration) durEl.textContent = fmt(audio.duration);
 });
 audio.addEventListener('timeupdate', () => {
   const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
   fill.style.width = pct + '%';
+  curEl.textContent = fmt(audio.currentTime);
 });
 audio.addEventListener('ended', () => { playBtn.textContent = '▶'; });
+
+bar.addEventListener('click', (e) => {
+  const rect = bar.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  if (audio.duration) audio.currentTime = pct * audio.duration;
+});
 </script>
 </body>
 </html>
