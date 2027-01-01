@@ -51,28 +51,21 @@
   @keyframes fadeIn { to { opacity:1; } }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
 
-  /* МУЗЫКА */
-  .music { position:relative; border:1px solid #161616; border-radius:16px; padding:22px; margin:18px 0 24px; background:#0d0d0d; overflow:hidden; }
+  /* МУЗЫКА (компактный блок) */
+  .music { position:relative; border:1px solid #161616; border-radius:16px; padding:18px 20px; margin:18px 0 24px; background:#0d0d0d; overflow:hidden; }
   .music::before { content:""; position:absolute; inset:-2px; background: conic-gradient(from 0deg, rgba(74,222,128,0.0), rgba(74,222,128,0.15), rgba(96,165,250,0.15), rgba(168,85,247,0.12), rgba(74,222,128,0.0)); animation: spin 8s linear infinite; z-index:0; opacity:0.5; filter: blur(20px); }
   @keyframes spin { to { transform: rotate(360deg); } }
   .music-inner { position:relative; z-index:1; }
-  .music-head { display:flex; gap:16px; align-items:center; margin-bottom:18px; }
-  .music-cover { width:88px; height:88px; border-radius:12px; overflow:hidden; background:#111; flex-shrink:0; }
+  .music-head { display:flex; gap:14px; align-items:center; margin-bottom:14px; }
+  .music-cover { width:72px; height:72px; border-radius:12px; overflow:hidden; background:#111; flex-shrink:0; }
   .music-cover img { width:100%; height:100%; object-fit:cover; }
-  .music-info .label { color:#666; font-size:0.7em; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:4px; }
-  .music-info .track { color:#fff; font-size:1.2em; font-weight:700; margin-bottom:2px; }
-  .music-info .artist { color:#888; font-size:0.8em; }
-  .music-info .album { color:#555; font-size:0.75em; margin-top:2px; }
-  .music-controls { display:flex; justify-content:center; align-items:center; gap:28px; margin:14px 0 10px; }
-  .music-controls button { background:none; border:none; color:#e5e5e5; cursor:pointer; font-size:1.2em; }
-  .music-controls .play { width:52px; height:52px; border-radius:50%; background:#1f1f1f; display:flex; align-items:center; justify-content:center; font-size:1.4em; }
-  .music-progress { display:flex; align-items:center; gap:10px; font-size:0.72em; color:#666; }
+  .music-info .track { color:#fff; font-size:1.05em; font-weight:700; margin-bottom:2px; }
+  .music-row { display:flex; align-items:center; gap:14px; }
+  .music-play { width:44px; height:44px; border-radius:50%; background:#1f1f1f; border:none; color:#fff; cursor:pointer; font-size:1.1em; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .music-progress { display:flex; align-items:center; gap:10px; font-size:0.7em; color:#666; flex:1; }
   .music-bar { flex:1; height:2px; background:#222; border-radius:1px; position:relative; }
   .music-bar-fill { width:0%; height:100%; background:#4ade80; border-radius:1px; }
-  .music-tabs { display:flex; gap:8px; margin:16px 0 12px; flex-wrap:wrap; }
-  .music-tabs span { border:1px solid #1a1a1a; border-radius:999px; padding:5px 12px; font-size:0.74em; color:#888; }
-  .music-tabs span.active { background:#1f1f1f; color:#fff; }
-  .music-vol { display:flex; align-items:center; gap:10px; color:#666; font-size:0.75em; }
+  .music-vol { display:flex; align-items:center; gap:8px; color:#666; font-size:0.72em; margin-top:12px; }
   .music-vol .vol-bar { flex:1; height:2px; background:#222; border-radius:1px; position:relative; }
   .music-vol .vol-fill { width:50%; height:100%; background:#4ade80; border-radius:1px; }
 </style>
@@ -135,27 +128,16 @@
       <div class="music-head">
         <div class="music-cover"><img src="music_cover.png" alt="cover"></div>
         <div class="music-info">
-          <div class="label">сейчас играет</div>
-          <div class="track" data-ru="название" data-en="title">название</div>
-          <div class="artist" data-ru="исполнитель" data-en="artist">исполнитель</div>
-          <div class="album" data-ru="альбом · год" data-en="album · year">альбом · год</div>
+          <div class="track">Mylove</div>
         </div>
       </div>
-      <div class="music-controls">
-        <button>⏮</button>
-        <button class="play" id="music-play">▶</button>
-        <button>⏭</button>
-      </div>
-      <div class="music-progress">
-        <span>0:00</span>
-        <div class="music-bar"><div class="music-bar-fill" id="music-fill"></div></div>
-        <span id="music-dur">0:32</span>
-      </div>
-      <div class="music-tabs">
-        <span class="active">Текст</span>
-        <span>Файл</span>
-        <span>Я.Музыка</span>
-        <span>Spotify</span>
+      <div class="music-row">
+        <button class="music-play" id="music-play">▶</button>
+        <div class="music-progress">
+          <span>0:00</span>
+          <div class="music-bar"><div class="music-bar-fill" id="music-fill"></div></div>
+          <span id="music-dur">0:32</span>
+        </div>
       </div>
       <div class="music-vol">
         <span>🔊</span>
@@ -245,7 +227,6 @@ const mm = String(now.getMonth()+1).padStart(2,'0');
 const yyyy = now.getFullYear();
 upd.textContent = 'обновлено: ' + dd + '.' + mm + '.' + yyyy;
 
-// плеер
 const audio = document.getElementById('music-audio');
 const playBtn = document.getElementById('music-play');
 const fill = document.getElementById('music-fill');
