@@ -53,7 +53,7 @@
 
   /* МУЗЫКА */
   .music { position:relative; border:1px solid #161616; border-radius:16px; padding:18px 20px; margin:18px 0 24px; background:#0d0d0d; overflow:hidden; background-image: url('music_bg.jpg'); background-size: cover; background-position: center; }
-.music::after { content:""; position:absolute; inset:0; background: rgba(8,9,10,0.72); z-index:0; pointer-events:none; }
+  .music::after { content:""; position:absolute; inset:0; background: rgba(8,9,10,0.72); z-index:0; pointer-events:none; }
   .music::before { content:""; position:absolute; inset:-2px; background: conic-gradient(from 0deg, rgba(74,222,128,0.0), rgba(74,222,128,0.15), rgba(96,165,250,0.15), rgba(168,85,247,0.12), rgba(74,222,128,0.0)); animation: spin 8s linear infinite; z-index:0; opacity:0.5; filter: blur(20px); }
   @keyframes spin { to { transform: rotate(360deg); } }
   .music-inner { position:relative; z-index:2; }
@@ -63,6 +63,9 @@
   .music-row { display:flex; align-items:center; gap:14px; }
   .music-play { background:none; border:none; color:#e5e5e5; cursor:pointer; font-size:1.05em; font-weight:400; letter-spacing:2px; padding:0; width:28px; height:28px; display:flex; align-items:center; justify-content:center; flex-shrink:0; line-height:1; -webkit-appearance:none; appearance:none; outline:none; -webkit-tap-highlight-color: transparent; box-shadow:none; }
   .music-play:focus, .music-play:active { outline:none; border:none; background:none; box-shadow:none; }
+  .music-loop { background:none; border:none; color:#fff; cursor:pointer; font-size:1em; padding:0; display:flex; align-items:center; justify-content:center; flex-shrink:0; -webkit-tap-highlight-color: transparent; }
+  .music-loop:focus, .music-loop:active { outline:none; border:none; background:none; box-shadow:none; }
+  .music-loop.on { color:#ff7a1a; }
   .music-progress { display:flex; align-items:center; gap:10px; font-size:0.7em; color:#666; flex:1; }
   .music-bar { flex:1; height:3px; background:#222; border-radius:2px; position:relative; cursor:pointer; touch-action:none; }
   .music-bar-fill { width:0%; height:100%; background:#4ade80; border-radius:2px; pointer-events:none; }
@@ -129,6 +132,7 @@
       </div>
       <div class="music-row">
         <button class="music-play" id="music-play" type="button">▶</button>
+        <button class="music-loop on" id="music-loop" type="button" title="repeat">🔁</button>
         <div class="music-progress">
           <span id="music-cur">0:00</span>
           <div class="music-bar" id="music-bar">
@@ -232,11 +236,15 @@ upd.textContent = 'обновлено: ' + dd + '.' + mm + '.' + yyyy;
 
 const audio = document.getElementById('music-audio');
 const playBtn = document.getElementById('music-play');
+const loopBtn = document.getElementById('music-loop');
 const fill = document.getElementById('music-fill');
 const knob = document.getElementById('music-knob');
 const durEl = document.getElementById('music-dur');
 const curEl = document.getElementById('music-cur');
 const bar = document.getElementById('music-bar');
+
+let loop = localStorage.getItem('loop') !== 'off';
+if (loop) loopBtn.classList.add('on'); else loopBtn.classList.remove('on');
 
 function fmt(sec) {
   const m = Math.floor(sec / 60);
@@ -258,11 +266,29 @@ playBtn.addEventListener('click', (e) => {
   playBtn.blur();
 });
 playBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+
+loopBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  loop = !loop;
+  localStorage.setItem('loop', loop ? 'on' : 'off');
+  loopBtn.classList.toggle('on', loop);
+  loopBtn.blur();
+});
+loopBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+
 audio.addEventListener('loadedmetadata', () => {
   if (audio.duration) durEl.textContent = fmt(audio.duration);
 });
 audio.addEventListener('timeupdate', updateUI);
-audio.addEventListener('ended', () => { playBtn.textContent = '▶'; });
+audio.addEventListener('ended', () => {
+  if (loop) {
+    audio.currentTime = 0;
+    audio.play();
+    playBtn.textContent = '❚❚';
+  } else {
+    playBtn.textContent = '▶';
+  }
+});
 
 let dragging = false;
 function seekFromEvent(e) {
