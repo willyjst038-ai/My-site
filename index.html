@@ -59,12 +59,13 @@
   .music-head { display:flex; gap:14px; align-items:center; margin-bottom:14px; }
   .music-cover { width:72px; height:72px; border-radius:12px; overflow:hidden; background:#111; flex-shrink:0; }
   .music-cover img { width:100%; height:100%; object-fit:cover; }
-  .music-info .track { color:#fff; font-size:1.05em; font-weight:700; margin-bottom:2px; }
   .music-row { display:flex; align-items:center; gap:14px; }
-  .music-play { width:44px; height:44px; border-radius:50%; background:#1f1f1f; border:none; color:#fff; cursor:pointer; font-size:0.9em; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family:'JetBrains Mono', monospace; }
+  .music-play { background:none; border:none; color:#e5e5e5; cursor:pointer; font-size:1.3em; padding:0; width:28px; height:28px; display:flex; align-items:center; justify-content:center; flex-shrink:0; line-height:1; }
+  .music-play:focus { outline:none; }
   .music-progress { display:flex; align-items:center; gap:10px; font-size:0.7em; color:#666; flex:1; }
-  .music-bar { flex:1; height:2px; background:#222; border-radius:1px; position:relative; cursor:pointer; }
-  .music-bar-fill { width:0%; height:100%; background:#4ade80; border-radius:1px; }
+  .music-bar { flex:1; height:3px; background:#222; border-radius:2px; position:relative; cursor:pointer; }
+  .music-bar-fill { width:0%; height:100%; background:#4ade80; border-radius:2px; pointer-events:none; }
+  .music-bar-knob { position:absolute; top:50%; left:0%; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px rgba(74,222,128,0.8); }
 </style>
 </head>
 <body>
@@ -124,15 +125,15 @@
     <div class="music-inner">
       <div class="music-head">
         <div class="music-cover"><img src="music_cover.png" alt="cover"></div>
-        <div class="music-info">
-          <div class="track">Mylove</div>
-        </div>
       </div>
       <div class="music-row">
         <button class="music-play" id="music-play">▶</button>
         <div class="music-progress">
           <span id="music-cur">0:00</span>
-          <div class="music-bar" id="music-bar"><div class="music-bar-fill" id="music-fill"></div></div>
+          <div class="music-bar" id="music-bar">
+            <div class="music-bar-fill" id="music-fill"></div>
+            <div class="music-bar-knob" id="music-knob"></div>
+          </div>
           <span id="music-dur">0:32</span>
         </div>
       </div>
@@ -224,6 +225,7 @@ upd.textContent = 'обновлено: ' + dd + '.' + mm + '.' + yyyy;
 const audio = document.getElementById('music-audio');
 const playBtn = document.getElementById('music-play');
 const fill = document.getElementById('music-fill');
+const knob = document.getElementById('music-knob');
 const durEl = document.getElementById('music-dur');
 const curEl = document.getElementById('music-cur');
 const bar = document.getElementById('music-bar');
@@ -234,25 +236,51 @@ function fmt(sec) {
   return m + ':' + String(s).padStart(2,'0');
 }
 
+function updateUI() {
+  const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+  fill.style.width = pct + '%';
+  knob.style.left = pct + '%';
+  curEl.textContent = fmt(audio.currentTime);
+}
+
 playBtn.addEventListener('click', () => {
-  if (audio.paused) { audio.play(); playBtn.textContent = '❚❚'; }
+  if (audio.paused) { audio.play(); playBtn.textContent = '⏸'; }
   else { audio.pause(); playBtn.textContent = '▶'; }
 });
 audio.addEventListener('loadedmetadata', () => {
   if (audio.duration) durEl.textContent = fmt(audio.duration);
 });
-audio.addEventListener('timeupdate', () => {
-  const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-  fill.style.width = pct + '%';
-  curEl.textContent = fmt(audio.currentTime);
-});
+audio.addEventListener('timeupdate', updateUI);
 audio.addEventListener('ended', () => { playBtn.textContent = '▶'; });
 
-bar.addEventListener('click', (e) => {
+// перемотка перетаскиванием
+let dragging = false;
+function seekFromEvent(e) {
   const rect = bar.getBoundingClientRect();
-  const pct = (e.clientX - rect.left) / rect.width;
-  if (audio.duration) audio.currentTime = pct * audio.duration;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  let pct = (clientX - rect.left) / rect.width;
+  pct = Math.max(0, Math.min(1, pct));
+  if (audio.duration) {
+    audio.currentTime = pct * audio.duration;
+    updateUI();
+  }
+}
+bar.addEventListener('pointerdown', (e) => {
+  dragging = true;
+  seekFromEvent(e);
 });
+bar.addEventListener('pointermove', (e) => {
+  if (dragging) seekFromEvent(e);
+});
+window.addEventListener('pointerup', () => { dragging = false; });
+bar.addEventListener('touchstart', (e) => {
+  dragging = true;
+  seekFromEvent(e);
+}, {passive:true});
+bar.addEventListener('touchmove', (e) => {
+  if (dragging) seekFromEvent(e);
+}, {passive:true});
+window.addEventListener('touchend', () => { dragging = false; });
 </script>
 </body>
 </html>
