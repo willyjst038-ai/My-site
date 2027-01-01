@@ -3,95 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>cmertnuc</title>
+<title>Cmertnuc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:40px 20px; font-size:14px; }
-  .wrap { max-width:640px; margin:0 auto; }
-  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
-  .logo { font-weight:700; font-size:1.1em; color:#fff; letter-spacing:-0.5px; }
-  .status { color:#4ade80; font-size:0.8em; }
-  .box { border:1px solid #222; border-radius:10px; padding:20px; margin-bottom:28px; background:#0d0d0d; }
-  h1 { font-size:2em; font-weight:700; line-height:1.15; margin-bottom:12px; color:#fff; letter-spacing:-1px; }
-  .lead { color:#999; font-size:0.95em; margin:0; }
-  .links { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:36px; }
-  .links a { color:#ccc; text-decoration:none; padding:6px 14px; border:1px solid #222; border-radius:6px; font-size:0.85em; transition:0.15s; }
-  .links a:hover { border-color:#444; color:#fff; }
-  h2 { font-size:0.85em; color:#666; margin-bottom:14px; text-transform:uppercase; letter-spacing:1.5px; }
-  .card { background:#0f0f0f; border:1px solid #1a1a1a; border-radius:8px; padding:16px; margin-bottom:10px; transition:0.15s; }
-  .card:hover { border-color:#333; }
-  .card h3 { font-size:1em; font-weight:700; color:#fff; margin-bottom:6px; }
-  .card h3 span { color:#555; font-weight:400; }
-  .card p { color:#777; font-size:0.85em; }
-  .card .tags { margin-top:8px; color:#444; font-size:0.78em; }
-  .card .tags span { margin-right:10px; }
-  .post { margin-bottom:28px; }
-  .post-date { color:#444; font-size:0.75em; margin-bottom:4px; }
-  .post h3 { color:#fff; font-size:1em; font-weight:700; margin-bottom:6px; }
-  .post p { color:#888; font-size:0.9em; }
-  footer { margin-top:48px; padding-top:24px; border-top:1px solid #1a1a1a; color:#444; font-size:0.8em; }
+  html { scrollbar-width:none; }
+  html::-webkit-scrollbar { display:none; }
+  body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:28px 20px; font-size:14px; }
+  .wrap { max-width:720px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
+  .logo { font-weight:700; font-size:1.05em; color:#fff; }
+  .lang { display:flex; gap:6px; border:1px solid #222; border-radius:10px; padding:4px; font-size:0.75em; }
+  .lang a { color:#777; text-decoration:none; padding:4px 10px; border-radius:7px; }
+  .lang a.active { background:#222; color:#fff; }
+  .hero { display:flex; gap:18px; align-items:center; margin-bottom:22px; }
+  .avatar { width:84px; height:84px; border-radius:14px; object-fit:cover; border:1px solid #222; background:#111; }
+  .hero-text .small { color:#666; font-size:0.8em; margin-bottom:2px; }
+  .hero-text h1 { color:#fff; font-size:2.1em; line-height:1.05; letter-spacing:-1px; }
+  .hero-text .status { color:#4ade80; font-size:0.8em; margin-top:4px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 24px; }
+  .tags span { border:1px solid #222; border-radius:999px; padding:5px 12px; font-size:0.78em; color:#aaa; }
+  .buttons { display:flex; gap:10px; margin-bottom:26px; }
+  .buttons a { flex:1; text-align:center; border:1px solid #222; border-radius:999px; padding:12px; color:#fff; text-decoration:none; font-size:0.9em; }
+  .buttons a:hover { border-color:#444; }
+  h2 { font-size:0.8em; color:#666; margin-bottom:12px; text-transform:uppercase; letter-spacing:1.5px; }
+  .post { border:1px solid #1a1a1a; border-radius:12px; padding:16px; margin-bottom:12px; background:#0d0d0d; }
+  .post-date { color:#444; font-size:0.72em; margin-bottom:4px; }
+  .post h3 { color:#fff; font-size:0.98em; margin-bottom:6px; }
+  .post p { color:#888; font-size:0.86em; }
+  footer { margin-top:36px; padding-top:18px; border-top:1px solid #1a1a1a; color:#444; font-size:0.75em; }
+  .fade { opacity:0; transform:translateY(14px); animation:fadeUp 0.6s ease forwards; }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="fade" style="animation-delay:0.05s">
     <div class="logo">cmertnuc</div>
-    <div class="status">● online</div>
+    <div class="lang">
+      <a href="#" class="active">RU</a>
+      <a href="#">EN</a>
+      <a href="#">UA</a>
+    </div>
   </header>
 
-  <div class="box">
-    <h1>osint<br>и всякое про номера</h1>
-    <p class="lead">разбираю номера через слитые базы и открытые источники: регион, оператор, тип линии, риск, наличие в мессенджерах. всё, что есть по номеру — собрано в один инструмент под пк/терминал.</p>
+  <div class="hero fade" style="animation-delay:0.15s">
+    <img src="avatar.png" class="avatar" alt="avatar">
+    <div class="hero-text">
+      <div class="small">osinter</div>
+      <h1>Cmertnuc</h1>
+      <div class="status">● online</div>
+    </div>
   </div>
 
-  <div class="links">
-    <a href="https://t.me/cmertnuc" target="_blank">telegram</a>
+  <div class="tags fade" style="animation-delay:0.25s">
+    <span>osint</span>
+    <span>phone lookup</span>
+    <span>python</span>
+    <span>terminal</span>
+    <span>leaked dbs</span>
+    <span>telegram</span>
   </div>
 
-  <h2>записи</h2>
+  <div class="buttons fade" style="animation-delay:0.35s">
+    <a href="https://t.me/cmertnuc" target="_blank">Telegram</a>
+    <a href="#projects">Projects</a>
+  </div>
 
-  <div class="post">
+  <h2 class="fade" style="animation-delay:0.45s">записи</h2>
+
+  <div class="post fade" style="animation-delay:0.5s">
     <div class="post-date">2027-01-01</div>
-    <h3>lookup.py — что умеет</h3>
-    <p>меню на 23 пункта. пробив номеров по рф, украине, казахстану, беларуси и европе. проверка в тг, osint-ссылки, области, выгрузка голосовых из чата, монитор онлайна, ip-геолокация, массовый прогон. много источников и проверок на валидность, всё через терминал.</p>
+    <h3>lookup.py — 25 пунктов</h3>
+    <p>меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе. проверка в тг, osint-ссылки, области, ip-геолокация, массовый прогон, слитые базы 2020–2026 (вес баз разный: от десятков мегабайт до нескольких гигабайт). всё через терминал.</p>
   </div>
 
-  <div class="post">
+  <div class="post fade" style="animation-delay:0.6s">
     <div class="post-date">2026-12-28</div>
     <h3>как работает osint по номерам</h3>
-    <p>номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: определяем регион, город, оператора, тип линии, риск-скор и наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск.</p>
+    <p>номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск.</p>
   </div>
 
-  <div class="post">
+  <div class="post fade" style="animation-delay:0.7s">
     <div class="post-date">2026-12-20</div>
-    <h3>что юзаю</h3>
-    <p>слитые базы по разным странам, открытые источники, парсинг и словари. ничего секретного, всё что есть в сети — просто собрано в один удобный инструмент.</p>
+    <h3>слитые базы</h3>
+    <p>использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал.</p>
   </div>
 
-  <h2>проекты</h2>
+  <h2 id="projects" class="fade" style="animation-delay:0.8s">проекты</h2>
 
-  <div class="card">
-    <h3>lookup.py <span>/ osint</span></h3>
-    <p>меню на 23 пункта: номера, ip, голосовые, монитор, deep-lookup, массовый прогон.</p>
-    <div class="tags"><span>python</span><span>telethon</span><span>osint</span><span>api</span></div>
+  <div class="post fade" style="animation-delay:0.85s">
+    <h3>lookup.py <span style="color:#555">/ osint</span></h3>
+    <p>25 пунктов: номера, ip, голосовые, монитор, deep-lookup, массовый прогон, слитые базы.</p>
   </div>
 
-  <div class="card">
-    <h3>phone osint <span>/ lookup</span></h3>
+  <div class="post fade" style="animation-delay:0.9s">
+    <h3>phone osint <span style="color:#555">/ lookup</span></h3>
     <p>разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
-    <div class="tags"><span>python</span><span>requests</span><span>phonenumbers</span></div>
   </div>
 
-  <div class="card">
-    <h3>ip osint <span>/ geo</span></h3>
+  <div class="post fade" style="animation-delay:0.95s">
+    <h3>ip osint <span style="color:#555">/ geo</span></h3>
     <p>геолокация, провайдер, часовой пояс и местное время по ip.</p>
-    <div class="tags"><span>python</span><span>geo</span></div>
   </div>
 
-  <footer>
-    cmertnuc · osint &amp; scripts · 2027
+  <footer class="fade" style="animation-delay:1s">
+    cmertnuc · osint · 2027
   </footer>
 </div>
 </body>
