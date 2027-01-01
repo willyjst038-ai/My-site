@@ -12,12 +12,7 @@
   html { scrollbar-width:none; -ms-overflow-style:none; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; width:0; height:0; }
   body { background:#08090a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:32px 18px; font-size:14px; overflow-x:hidden; position:relative; }
-  .bg {
-    position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background: linear-gradient(120deg, #08090a 0%, #0a1410 25%, #0a0f1a 50%, #120a1a 75%, #08090a 100%);
-    background-size: 300% 300%;
-    animation: flow 12s ease-in-out infinite alternate;
-  }
+  .bg { position:fixed; inset:0; z-index:-1; pointer-events:none; background: linear-gradient(120deg, #08090a 0%, #0a1410 25%, #0a0f1a 50%, #120a1a 75%, #08090a 100%); background-size: 300% 300%; animation: flow 12s ease-in-out infinite alternate; }
   @keyframes flow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
   .wrap { max-width:680px; margin:0 auto; position:relative; }
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; padding-bottom:16px; border-bottom:1px solid #161616; }
@@ -27,10 +22,7 @@
   .lang a.active { background:#1a1a1a; color:#fff; }
   .hero { display:flex; gap:18px; align-items:center; margin-bottom:26px; }
   .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; box-shadow:0 0 24px rgba(74,222,128,0.45), 0 0 50px rgba(96,165,250,0.2); animation:glow 3s ease-in-out infinite alternate; }
-  @keyframes glow {
-    0% { box-shadow:0 0 18px rgba(74,222,128,0.35), 0 0 40px rgba(96,165,250,0.15); }
-    100% { box-shadow:0 0 28px rgba(74,222,128,0.65), 0 0 60px rgba(96,165,250,0.3); }
-  }
+  @keyframes glow { 0% { box-shadow:0 0 18px rgba(74,222,128,0.35), 0 0 40px rgba(96,165,250,0.15); } 100% { box-shadow:0 0 28px rgba(74,222,128,0.65), 0 0 60px rgba(96,165,250,0.3); } }
   .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.3s; }
   .hero-text .small { color:#555; font-size:0.72em; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px; }
   .hero-text h1 { color:#fff; font-size:2em; line-height:1.05; letter-spacing:-1.5px; display:flex; align-items:baseline; font-weight:700; }
@@ -112,21 +104,33 @@
   </div>
 
   <div class="post fade" style="animation-delay:0.65s">
+    <div class="post-date">2026-12-15</div>
+    <h3 data-ru="что можно найти по номеру" data-en="what you can find by number">что можно найти по номеру</h3>
+    <p data-ru="регион, оператор, тип линии, риск, соцсети, мессенджеры, утечки. почти всё, что есть по номеру в открытом и слитом, собирается в один отчёт. многое кажется невозможным, но находится." data-en="region, carrier, line type, risk, socials, messengers, leaks. almost everything about a number is gathered into one report. many think it's impossible, but it's found.">регион, оператор, тип линии, риск, соцсети, мессенджеры, утечки. почти всё, что есть по номеру в открытом и слитом, собирается в один отчёт. многое кажется невозможным, но находится.</p>
+  </div>
+
+  <div class="post fade" style="animation-delay:0.7s">
+    <div class="post-date">2026-12-10</div>
+    <h3>osint <span>/ как я работаю</span></h3>
+    <p data-ru="не просто скрипт, а связка источников и правил: номер, ip, ник, почта. ищу по базам и открытым данным, сверяю, отсеиваю мусор. то, что кажется невозможным, обычно просто требует нескольких источников." data-en="not just a script, but a set of sources and rules: number, ip, nick, email. searching dbs and open data, verifying, filtering noise. what seems impossible usually just needs a few sources.">не просто скрипт, а связка источников и правил: номер, ip, ник, почта. ищу по базам и открытым данным, сверяю, отсеиваю мусор. то, что кажется невозможным, обычно просто требует нескольких источников.</p>
+  </div>
+
+  <div class="post fade" style="animation-delay:0.75s">
     <h3>lookup.py <span>/ osint</span></h3>
     <p data-ru="25 пунктов: номера, ip, массовый прогон, слитые базы." data-en="25 items: numbers, ip, mass run, leaked dbs.">25 пунктов: номера, ip, массовый прогон, слитые базы.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.7s">
+  <div class="post fade" style="animation-delay:0.8s">
     <h3>phone osint <span>/ lookup</span></h3>
     <p data-ru="разбор номера по базам + риск + поиск в соцсетях и тг." data-en="number lookup via dbs + risk + search across socials and telegram.">разбор номера по базам + риск + поиск в соцсетях и тг.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.75s">
+  <div class="post fade" style="animation-delay:0.85s">
     <h3>ip osint <span>/ geo</span></h3>
     <p data-ru="гео, провайдер, часовой пояс и время по ip." data-en="geo, isp, timezone and time by ip.">гео, провайдер, часовой пояс и время по ip.</p>
   </div>
 
-  <footer class="fade" style="animation-delay:0.8s">
+  <footer class="fade" style="animation-delay:0.9s">
     cmertnuc · 2027
   </footer>
 </div>
