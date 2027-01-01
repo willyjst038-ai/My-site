@@ -11,7 +11,32 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scrollbar-width:none; -ms-overflow-style:none; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; width:0; height:0; }
-  body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:32px 18px; font-size:14px; overflow-x:hidden; }
+  body {
+    background: #08090a;
+    color: #e5e5e5;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.6;
+    padding: 32px 18px;
+    font-size: 14px;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(74,222,128,0.08), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(96,165,250,0.07), transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(168,85,247,0.06), transparent 55%);
+    animation: flow 14s ease-in-out infinite alternate;
+    z-index: -1;
+    filter: blur(40px);
+  }
+  @keyframes flow {
+    0% { transform: translate3d(0,0,0) scale(1); }
+    100% { transform: translate3d(-3%, 3%, 0) scale(1.08); }
+  }
   .wrap { max-width:680px; margin:0 auto; }
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; padding-bottom:16px; border-bottom:1px solid #161616; }
   .logo { font-weight:700; font-size:1em; color:#fff; }
@@ -19,7 +44,7 @@
   .lang a { color:#666; text-decoration:none; padding:4px 10px; border-radius:6px; cursor:pointer; }
   .lang a.active { background:#1a1a1a; color:#fff; }
   .hero { display:flex; gap:18px; align-items:center; margin-bottom:26px; }
-  .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; }
+  .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; box-shadow:0 0 24px rgba(74,222,128,0.12); }
   .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.3s; }
   .hero-text .small { color:#555; font-size:0.72em; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px; }
   .hero-text h1 { color:#fff; font-size:2em; line-height:1.05; letter-spacing:-1.5px; display:flex; align-items:baseline; gap:3px; font-weight:700; }
@@ -27,14 +52,29 @@
   .hero-text .status { color:#4ade80; font-size:0.75em; margin-top:6px; display:flex; align-items:center; gap:6px; }
   .hero-text .status::before { content:""; width:6px; height:6px; background:#4ade80; border-radius:50%; }
   .tags { display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 26px; }
-  .tags span { border:1px solid #1a1a1a; border-radius:999px; padding:5px 12px; font-size:0.74em; color:#888; }
+  .tags span { border:1px solid #1a1a1a; border-radius:999px; padding:5px 12px; font-size:0.74em; color:#888; background:rgba(255,255,255,0.01); }
   .buttons { display:flex; gap:8px; margin-bottom:32px; }
   .buttons a { flex:1; text-align:center; border:1px solid #1a1a1a; border-radius:999px; padding:11px; color:#fff; text-decoration:none; font-size:0.85em; }
   .buttons a:hover { border-color:#333; background:#111; }
   .section-title { font-size:0.72em; color:#555; margin-bottom:14px; text-transform:uppercase; letter-spacing:2px; display:flex; align-items:center; gap:10px; }
   .section-title::after { content:""; flex:1; height:1px; background:#161616; }
-  .post { position:relative; border:1px solid #161616; border-radius:12px; padding:18px 18px 18px 20px; margin-bottom:10px; background:#0d0d0d; overflow:hidden; }
+  .post {
+    position:relative;
+    border:1px solid #161616;
+    border-radius:12px;
+    padding:18px 18px 18px 20px;
+    margin-bottom:10px;
+    background: linear-gradient(145deg, rgba(13,13,13,0.9), rgba(10,10,10,0.9));
+    overflow:hidden;
+  }
   .post::before { content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:#1f1f1f; }
+  .post::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(circle at 20% 0%, rgba(74,222,128,0.05), transparent 60%);
+    pointer-events:none;
+  }
   .post-date { color:#555; font-size:0.68em; margin-bottom:6px; letter-spacing:1px; }
   .post h3 { color:#fff; font-size:0.96em; margin-bottom:6px; font-weight:700; }
   .post h3 span { color:#555; font-weight:400; }
