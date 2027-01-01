@@ -30,6 +30,8 @@
   .hero-text h1 .cursor { display:inline-block; color:#4ade80; animation:blink 1s step-end infinite; font-weight:400; margin-left:6px; }
   .hero-text .status { color:#4ade80; font-size:0.75em; margin-top:6px; display:flex; align-items:center; gap:6px; }
   .hero-text .status::before { content:""; width:6px; height:6px; background:#4ade80; border-radius:50%; }
+  .online { color:#777; font-size:0.72em; margin-top:4px; }
+  .online .dot { color:#4ade80; }
   .tags { display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 26px; }
   .tags span { border:1px solid #1a1a1a; border-radius:999px; padding:5px 12px; font-size:0.74em; color:#888; }
   .buttons { display:flex; gap:8px; margin-bottom:32px; }
@@ -43,8 +45,8 @@
   .post h3 span { color:#555; font-weight:400; }
   .post p { color:#8a8a8a; font-size:0.84em; line-height:1.6; }
   footer { margin-top:40px; padding-top:18px; border-top:1px solid #161616; color:#444; font-size:0.7em; text-align:center; letter-spacing:1px; }
-  .fade { opacity:0; transform:translateY(12px); animation:fadeUp 0.6s ease forwards; }
-  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
   @keyframes fadeIn { to { opacity:1; } }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
 </style>
@@ -52,7 +54,7 @@
 <body>
 <div class="bg"></div>
 <div class="wrap">
-  <header class="fade" style="animation-delay:0.05s">
+  <header class="reveal">
     <div class="logo">cmertnuc</div>
     <div class="lang">
       <a id="lang-ru" class="active" onclick="setLang('ru')">RU</a>
@@ -60,7 +62,7 @@
     </div>
   </header>
 
-  <div class="hero fade" style="animation-delay:0.15s">
+  <div class="hero reveal">
     <div class="avatar-wrap">
       <img src="avatar.png" class="avatar" alt="avatar">
     </div>
@@ -68,69 +70,73 @@
       <div class="small" data-ru="osint" data-en="osint">osint</div>
       <h1><span class="nick">Cmertnuc</span><span class="cursor">__</span></h1>
       <div class="status">online</div>
+      <div class="online"><span class="dot">●</span> <span id="online-count">5</span> <span data-ru="смотрят сейчас" data-en="viewing now">смотрят сейчас</span></div>
     </div>
   </div>
 
-  <div class="tags fade" style="animation-delay:0.25s">
+  <div class="tags reveal">
     <span data-ru="номера" data-en="numbers">номера</span>
     <span data-ru="ip гео" data-en="ip geo">ip гео</span>
     <span data-ru="слитые базы" data-en="leaked dbs">слитые базы</span>
     <span data-ru="пробив" data-en="lookup">пробив</span>
+    <span>arch</span>
+    <span>python</span>
+    <span>sqlite</span>
   </div>
 
-  <div class="buttons fade" style="animation-delay:0.35s">
+  <div class="buttons reveal">
     <a href="https://t.me/cmertnuc" target="_blank">Telegram</a>
     <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
   </div>
 
-  <div id="projects" class="section-title fade" style="animation-delay:0.45s" data-ru="записи и проекты" data-en="notes & projects">записи и проекты</div>
+  <div id="projects" class="section-title reveal" data-ru="записи и проекты" data-en="notes & projects">записи и проекты</div>
 
-  <div class="post fade" style="animation-delay:0.5s">
+  <div class="post reveal">
     <div class="post-date">2027-01-01</div>
     <h3 data-ru="lookup.py — 25 пунктов" data-en="lookup.py — 25 items">lookup.py — 25 пунктов</h3>
     <p data-ru="пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026. суммарный вес баз очень большой, всё в одном инструменте под терминал." data-en="phone lookup for russia, ukraine, kazakhstan, belarus and europe, ip geolocation, mass run, leaked dbs 2020–2026. total db weight is huge, all in one terminal tool.">пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026. суммарный вес баз очень большой, всё в одном инструменте под терминал.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.55s">
+  <div class="post reveal">
     <div class="post-date">2026-12-28</div>
     <h3 data-ru="как работает пробив" data-en="how lookup works">как работает пробив</h3>
     <p data-ru="номер нормализуется и прогоняется через слитые базы. выдает регион, оператора, тип линии, риск. сразу анализирует все соцсети и мессенджеры: тг, вк, ватсап, инст и другие." data-en="number is normalized and checked against leaked dbs. gives region, carrier, line type, risk. scans all socials and messengers at once: telegram, vk, whatsapp, instagram and more.">номер нормализуется и прогоняется через слитые базы. выдает регион, оператора, тип линии, риск. сразу анализирует все соцсети и мессенджеры: тг, вк, ватсап, инст и другие.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.6s">
+  <div class="post reveal">
     <div class="post-date">2026-12-20</div>
     <h3 data-ru="слитые базы" data-en="leaked dbs">слитые базы</h3>
     <p data-ru="базы 2020–2026 по разным странам. суммарный вес очень большой." data-en="dbs 2020–2026 for different countries. total weight is huge.">базы 2020–2026 по разным странам. суммарный вес очень большой.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.65s">
+  <div class="post reveal">
     <div class="post-date">2026-12-15</div>
     <h3 data-ru="что можно найти по номеру" data-en="what you can find by number">что можно найти по номеру</h3>
     <p data-ru="регион, оператор, тип линии, риск, соцсети, мессенджеры, утечки. почти всё, что есть по номеру в открытом и слитом, собирается в один отчёт. многое кажется невозможным, но находится." data-en="region, carrier, line type, risk, socials, messengers, leaks. almost everything about a number is gathered into one report. many think it's impossible, but it's found.">регион, оператор, тип линии, риск, соцсети, мессенджеры, утечки. почти всё, что есть по номеру в открытом и слитом, собирается в один отчёт. многое кажется невозможным, но находится.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.7s">
+  <div class="post reveal">
     <div class="post-date">2026-12-10</div>
     <h3>osint <span>/ как я работаю</span></h3>
     <p data-ru="не просто скрипт, а связка источников и правил: номер, ip, ник, почта. ищу по базам и открытым данным, сверяю, отсеиваю мусор. то, что кажется невозможным, обычно просто требует нескольких источников." data-en="not just a script, but a set of sources and rules: number, ip, nick, email. searching dbs and open data, verifying, filtering noise. what seems impossible usually just needs a few sources.">не просто скрипт, а связка источников и правил: номер, ip, ник, почта. ищу по базам и открытым данным, сверяю, отсеиваю мусор. то, что кажется невозможным, обычно просто требует нескольких источников.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.75s">
+  <div class="post reveal">
     <h3>lookup.py <span>/ osint</span></h3>
     <p data-ru="25 пунктов: номера, ip, массовый прогон, слитые базы." data-en="25 items: numbers, ip, mass run, leaked dbs.">25 пунктов: номера, ip, массовый прогон, слитые базы.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.8s">
+  <div class="post reveal">
     <h3>phone osint <span>/ lookup</span></h3>
     <p data-ru="разбор номера по базам + риск + поиск в соцсетях и тг." data-en="number lookup via dbs + risk + search across socials and telegram.">разбор номера по базам + риск + поиск в соцсетях и тг.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.85s">
+  <div class="post reveal">
     <h3>ip osint <span>/ geo</span></h3>
     <p data-ru="гео, провайдер, часовой пояс и время по ip." data-en="geo, isp, timezone and time by ip.">гео, провайдер, часовой пояс и время по ip.</p>
   </div>
 
-  <footer class="fade" style="animation-delay:0.9s">
+  <footer class="reveal">
     cmertnuc · 2027
   </footer>
 </div>
@@ -144,6 +150,35 @@ function setLang(lang) {
   document.getElementById('lang-en').classList.remove('active');
   document.getElementById('lang-' + lang).classList.add('active');
 }
+
+// появление при скролле
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// онлайн-счётчик: 1–9, редко 10, иногда 0–1
+const onlineEl = document.getElementById('online-count');
+let current = 5;
+function updateOnline() {
+  // случайное блуждание
+  const delta = Math.random() < 0.35 ? -1 : 1;
+  current += delta;
+  if (current < 0) current = 0;
+  if (current > 10) current = 9;
+  // редко падает до 0-1
+  if (Math.random() < 0.08) current = Math.random() < 0.5 ? 0 : 1;
+  // редко до 10
+  if (Math.random() < 0.05) current = 10;
+  onlineEl.textContent = current;
+}
+updateOnline();
+setInterval(updateOnline, 3500);
 </script>
 </body>
 </html>
