@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scrollbar-width:thin; scrollbar-color:#222 #0a0a0a; }
-  ::-webkit-scrollbar { width:4px; }
+  html { scrollbar-width:thin; scrollbar-color:#1a1a1a #0a0a0a; }
+  ::-webkit-scrollbar { width:2px; }
   ::-webkit-scrollbar-track { background:#0a0a0a; }
-  ::-webkit-scrollbar-thumb { background:#222; border-radius:2px; }
+  ::-webkit-scrollbar-thumb { background:#1a1a1a; border-radius:1px; }
   body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:28px 20px; font-size:14px; }
   .wrap { max-width:720px; margin:0 auto; }
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
@@ -23,7 +23,7 @@
   .avatar-wrap { width:84px; height:84px; border-radius:14px; overflow:hidden; background:#000; border:1px solid #222; position:relative; }
   .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.4s; }
   .hero-text .small { color:#666; font-size:0.8em; margin-bottom:2px; }
-  .hero-text h1 { color:#fff; font-size:2.1em; line-height:1.05; letter-spacing:-1px; display:flex; align-items:baseline; gap:4px; }
+  .hero-text h1 { color:#fff; font-size:2.1em; line-height:1.05; letter-spacing:-1px; display:flex; align-items:baseline; gap:2px; }
   .hero-text h1 .cursor { display:inline-block; color:#4ade80; animation:blink 1s step-end infinite; }
   .hero-text .status { color:#4ade80; font-size:0.8em; margin-top:4px; }
   .tags { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 24px; }
@@ -84,34 +84,34 @@
     <p data-ru="меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон номеров, слитые базы 2020–2026 (вес от десятков мегабайт до 3+ гб). всё через терминал." data-en="menu with 25 items: phone lookup for russia, ukraine, kazakhstan, belarus and europe, ip geolocation, mass number run, leaked dbs 2020–2026 (size from tens of mb to 3+ gb). all via terminal.">меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон номеров, слитые базы 2020–2026 (вес от десятков мегабайт до 3+ гб). всё через терминал.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.6s">
+  <div class="post fade" style="animation-delay:0.55s">
     <div class="post-date">2026-12-28</div>
     <h3 data-ru="как работает osint по номерам" data-en="how phone osint works">как работает osint по номерам</h3>
     <p data-ru="номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск." data-en="the number is parsed and normalized, then checked against leaked dbs of different countries and open apis: region, city, carrier, line type, risk score, presence in messengers. each country has its own dictionaries and rules. at the end — telegram check and search links.">номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.7s">
+  <div class="post fade" style="animation-delay:0.6s">
     <div class="post-date">2026-12-20</div>
     <h3 data-ru="слитые базы" data-en="leaked dbs">слитые базы</h3>
     <p data-ru="использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал." data-en="using dbs 2020–2026 for different countries, size from 20 mb to 3+ gb. everything available is gathered in one tool for pc/terminal.">использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.8s">
+  <div class="post fade" style="animation-delay:0.65s">
     <h3>lookup.py <span style="color:#555">/ osint</span></h3>
     <p data-ru="25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы." data-en="25 items: phone numbers by country, ip geolocation, mass run, leaked dbs.">25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.85s">
+  <div class="post fade" style="animation-delay:0.7s">
     <h3>phone osint <span style="color:#555">/ lookup</span></h3>
     <p data-ru="разбор номера по слитым базам + риск-скоринг + поиск в тг." data-en="number lookup via leaked dbs + risk scoring + telegram search.">разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.9s">
+  <div class="post fade" style="animation-delay:0.75s">
     <h3>ip osint <span style="color:#555">/ geo</span></h3>
     <p data-ru="геолокация, провайдер, часовой пояс и местное время по ip." data-en="geolocation, isp, timezone and local time by ip.">геолокация, провайдер, часовой пояс и местное время по ip.</p>
   </div>
 
-  <footer class="fade" style="animation-delay:0.95s">
+  <footer class="fade" style="animation-delay:0.8s">
     cmertnuc · osint · 2027
   </footer>
 </div>
