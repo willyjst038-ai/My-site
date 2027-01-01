@@ -21,8 +21,7 @@
   h2 { font-size:0.85em; color:#666; margin-bottom:14px; text-transform:uppercase; letter-spacing:1.5px; }
   .card { background:#0f0f0f; border:1px solid #1a1a1a; border-radius:8px; padding:16px; margin-bottom:10px; transition:0.15s; }
   .card:hover { border-color:#333; }
-  .card a { color:inherit; text-decoration:none; display:block; }
-  .card h3 { font-size:1em; font-weight:700; color:#fff; margin-bottom:4px; }
+  .card h3 { font-size:1em; font-weight:700; color:#fff; margin-bottom:6px; }
   .card h3 span { color:#555; font-weight:400; }
   .card p { color:#777; font-size:0.85em; }
   .card .tags { margin-top:8px; color:#444; font-size:0.78em; }
@@ -31,7 +30,6 @@
   .post-date { color:#444; font-size:0.75em; margin-bottom:4px; }
   .post h3 { color:#fff; font-size:1em; font-weight:700; margin-bottom:6px; }
   .post p { color:#888; font-size:0.9em; }
-  .post a { color:#60a5fa; text-decoration:none; font-size:0.85em; }
   footer { margin-top:48px; padding-top:24px; border-top:1px solid #1a1a1a; color:#444; font-size:0.8em; }
 </style>
 </head>
@@ -47,7 +45,6 @@
 
   <div class="links">
     <a href="https://t.me/enjieos" target="_blank">telegram</a>
-    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">github</a>
   </div>
 
   <h2>записи</h2>
@@ -55,46 +52,39 @@
   <div class="post">
     <div class="post-date">2027-01-01</div>
     <h3>lookup.py — что умеет</h3>
-    <p>меню на 23 пункта: пробив российских, украинских, казахстанских и белорусских номеров через dadata и ipqs, проверка в тг, osint-ссылки, области украины, выгрузка голосовых из чата, монитор онлайна, ip osint, массовый прогон. всё через терминал.</p>
-    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">смотреть →</a>
+    <p>меню на 23 пункта. пробив номеров по рф, украине, казахстану, беларуси и европе. проверка в тг, osint-ссылки, области, выгрузка голосовых из чата, монитор онлайна, ip-геолокация, массовый прогон. много источников и проверок на валидность, всё через терминал.</p>
   </div>
 
   <div class="post">
     <div class="post-date">2026-12-28</div>
     <h3>как работает osint по номерам</h3>
-    <p>номер парсится через phonenumbers, потом прогоняется через dadata (регион, город, оператор) и ipqs (риск, спам, voip). для украинских — словарь операторов по коду. для казахстана и беларуси — свои словари. дальше проверка в телеграме через t.me/+номер.</p>
+    <p>номер парсится и нормализуется, потом прогоняется через несколько баз и api: определяем регион, город, оператора, тип линии, риск-скор и наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск.</p>
   </div>
 
   <div class="post">
     <div class="post-date">2026-12-20</div>
-    <h3>ссылки которые юзаю</h3>
-    <p>ip-api.com для ip, t.me/+номер для тг, truecaller для поиска по номеру, dadata для ru-номеров. ничего секретного, всё в открытом доступе.</p>
+    <h3>что юзаю</h3>
+    <p>открытые базы, публичные api, парсинг и словари. ничего секретного, всё что есть в сети — просто собрано в один удобный инструмент.</p>
   </div>
 
   <h2>проекты</h2>
 
   <div class="card">
-    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">
-      <h3>lookup.py <span>/ osint</span></h3>
-      <p>меню на 23 пункта: номера, ip, голосовые, монитор, deep-lookup.</p>
-      <div class="tags"><span>python</span><span>telethon</span><span>dadata</span><span>ipqs</span></div>
-    </a>
+    <h3>lookup.py <span>/ osint</span></h3>
+    <p>меню на 23 пункта: номера, ip, голосовые, монитор, deep-lookup, массовый прогон.</p>
+    <div class="tags"><span>python</span><span>telethon</span><span>osint</span><span>api</span></div>
   </div>
 
   <div class="card">
-    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">
-      <h3>phone osint <span>/ lookup</span></h3>
-      <p>разбор номера по базе dadata + риск-скоринг ipqs + поиск в тг.</p>
-      <div class="tags"><span>python</span><span>requests</span><span>phonenumbers</span></div>
-    </a>
+    <h3>phone osint <span>/ lookup</span></h3>
+    <p>разбор номера по нескольким базам + риск-скоринг + поиск в тг.</p>
+    <div class="tags"><span>python</span><span>requests</span><span>phonenumbers</span></div>
   </div>
 
   <div class="card">
-    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">
-      <h3>ip osint <span>/ geo</span></h3>
-      <p>геолокация, провайдер, часовой пояс и местное время по ip.</p>
-      <div class="tags"><span>ip-api</span><span>python</span></div>
-    </a>
+    <h3>ip osint <span>/ geo</span></h3>
+    <p>геолокация, провайдер, часовой пояс и местное время по ip.</p>
+    <div class="tags"><span>python</span><span>geo</span></div>
   </div>
 
   <footer>
