@@ -30,14 +30,17 @@
   .tags span { border:1px solid #1a1a1a; border-radius:999px; padding:5px 12px; font-size:0.74em; color:#888; }
   .buttons { display:flex; gap:8px; margin-bottom:32px; }
   .buttons a { flex:1; text-align:center; border:1px solid #1a1a1a; border-radius:999px; padding:11px; color:#fff; text-decoration:none; font-size:0.85em; }
+  .buttons a:hover { border-color:#333; background:#111; }
   .section-title { font-size:0.72em; color:#555; margin-bottom:14px; text-transform:uppercase; letter-spacing:2px; display:flex; align-items:center; gap:10px; }
   .section-title::after { content:""; flex:1; height:1px; background:#161616; }
-  .entry { display:flex; gap:16px; padding:16px 0; border-bottom:1px solid #141414; }
-  .entry-date { color:#555; font-size:0.72em; min-width:64px; padding-top:2px; }
-  .entry-body h3 { color:#fff; font-size:0.96em; margin-bottom:6px; font-weight:700; }
-  .entry-body h3 span { color:#555; font-weight:400; }
-  .entry-body p { color:#888; font-size:0.84em; line-height:1.6; }
-  .entry:last-child { border-bottom:none; }
+  .post { position:relative; border:1px solid #161616; border-radius:12px; padding:18px 18px 18px 20px; margin-bottom:10px; background:#0d0d0d; transition:0.15s; overflow:hidden; }
+  .post::before { content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:#1f1f1f; transition:0.15s; }
+  .post:hover { border-color:#2a2a2a; }
+  .post:hover::before { background:#4ade80; }
+  .post-date { color:#555; font-size:0.68em; margin-bottom:6px; letter-spacing:1px; }
+  .post h3 { color:#fff; font-size:0.96em; margin-bottom:6px; font-weight:700; }
+  .post h3 span { color:#555; font-weight:400; }
+  .post p { color:#8a8a8a; font-size:0.84em; line-height:1.6; }
   footer { margin-top:40px; padding-top:18px; border-top:1px solid #161616; color:#444; font-size:0.7em; text-align:center; letter-spacing:1px; }
   .fade { opacity:0; transform:translateY(12px); animation:fadeUp 0.6s ease forwards; }
   @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
@@ -80,52 +83,37 @@
 
   <div id="projects" class="section-title fade" style="animation-delay:0.45s" data-ru="записи и проекты" data-en="notes & projects">записи и проекты</div>
 
-  <div class="entry fade" style="animation-delay:0.5s">
-    <div class="entry-date">2027-01-01</div>
-    <div class="entry-body">
-      <h3 data-ru="lookup.py — 25 пунктов" data-en="lookup.py — 25 items">lookup.py — 25 пунктов</h3>
-      <p data-ru="пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026. всё в одном инструменте под терминал." data-en="phone lookup for russia, ukraine, kazakhstan, belarus and europe, ip geolocation, mass run, leaked dbs 2020–2026. one terminal tool.">пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026. всё в одном инструменте под терминал.</p>
-    </div>
+  <div class="post fade" style="animation-delay:0.5s">
+    <div class="post-date">2027-01-01</div>
+    <h3 data-ru="lookup.py — 25 пунктов" data-en="lookup.py — 25 items">lookup.py — 25 пунктов</h3>
+    <p data-ru="меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон номеров, слитые базы 2020–2026 (вес от десятков мегабайт до 3+ гб). всё через терминал." data-en="menu with 25 items: phone lookup for russia, ukraine, kazakhstan, belarus and europe, ip geolocation, mass number run, leaked dbs 2020–2026 (size from tens of mb to 3+ gb). all via terminal.">меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон номеров, слитые базы 2020–2026 (вес от десятков мегабайт до 3+ гб). всё через терминал.</p>
   </div>
 
-  <div class="entry fade" style="animation-delay:0.55s">
-    <div class="entry-date">2026-12-28</div>
-    <div class="entry-body">
-      <h3 data-ru="как работает osint по номерам" data-en="how phone osint works">как работает osint по номерам</h3>
-      <p data-ru="номер парсится и нормализуется, потом прогоняется через слитые базы и открытые источники: регион, город, оператор, тип линии, риск, наличие в мессенджерах. в конце проверка в тг." data-en="number is parsed and normalized, then checked against leaked dbs and open sources: region, city, carrier, line type, risk, presence in messengers. then telegram check.">номер парсится и нормализуется, потом прогоняется через слитые базы и открытые источники: регион, город, оператор, тип линии, риск, наличие в мессенджерах. в конце проверка в тг.</p>
-    </div>
+  <div class="post fade" style="animation-delay:0.55s">
+    <div class="post-date">2026-12-28</div>
+    <h3 data-ru="как работает osint по номерам" data-en="how phone osint works">как работает osint по номерам</h3>
+    <p data-ru="номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск." data-en="the number is parsed and normalized, then checked against leaked dbs of different countries and open apis: region, city, carrier, line type, risk score, presence in messengers. each country has its own dictionaries and rules. at the end — telegram check and search links.">номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск.</p>
   </div>
 
-  <div class="entry fade" style="animation-delay:0.6s">
-    <div class="entry-date">2026-12-20</div>
-    <div class="entry-body">
-      <h3 data-ru="слитые базы" data-en="leaked dbs">слитые базы</h3>
-      <p data-ru="базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент." data-en="dbs 2020–2026 for different countries, size 20 mb to 3+ gb. everything online in one tool.">базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент.</p>
-    </div>
+  <div class="post fade" style="animation-delay:0.6s">
+    <div class="post-date">2026-12-20</div>
+    <h3 data-ru="слитые базы" data-en="leaked dbs">слитые базы</h3>
+    <p data-ru="использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал." data-en="using dbs 2020–2026 for different countries, size from 20 mb to 3+ gb. everything available is gathered in one tool for pc/terminal.">использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал.</p>
   </div>
 
-  <div class="entry fade" style="animation-delay:0.65s">
-    <div class="entry-date">2026-12-10</div>
-    <div class="entry-body">
-      <h3>lookup.py <span>/ osint</span></h3>
-      <p data-ru="25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы." data-en="25 items: phone numbers by country, ip geolocation, mass run, leaked dbs.">25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы.</p>
-    </div>
+  <div class="post fade" style="animation-delay:0.65s">
+    <h3>lookup.py <span>/ osint</span></h3>
+    <p data-ru="25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы." data-en="25 items: phone numbers by country, ip geolocation, mass run, leaked dbs.">25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы.</p>
   </div>
 
-  <div class="entry fade" style="animation-delay:0.7s">
-    <div class="entry-date">2026-12-01</div>
-    <div class="entry-body">
-      <h3>phone osint <span>/ lookup</span></h3>
-      <p data-ru="разбор номера по слитым базам + риск-скоринг + поиск в тг." data-en="number lookup via leaked dbs + risk scoring + telegram search.">разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
-    </div>
+  <div class="post fade" style="animation-delay:0.7s">
+    <h3>phone osint <span>/ lookup</span></h3>
+    <p data-ru="разбор номера по слитым базам + риск-скоринг + поиск в тг." data-en="number lookup via leaked dbs + risk scoring + telegram search.">разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
   </div>
 
-  <div class="entry fade" style="animation-delay:0.75s">
-    <div class="entry-date">2026-11-20</div>
-    <div class="entry-body">
-      <h3>ip osint <span>/ geo</span></h3>
-      <p data-ru="геолокация, провайдер, часовой пояс и местное время по ip." data-en="geolocation, isp, timezone and local time by ip.">геолокация, провайдер, часовой пояс и местное время по ip.</p>
-    </div>
+  <div class="post fade" style="animation-delay:0.75s">
+    <h3>ip osint <span>/ geo</span></h3>
+    <p data-ru="геолокация, провайдер, часовой пояс и местное время по ip." data-en="geolocation, isp, timezone and local time by ip.">геолокация, провайдер, часовой пояс и местное время по ip.</p>
   </div>
 
   <footer class="fade" style="animation-delay:0.8s">
