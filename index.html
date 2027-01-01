@@ -15,12 +15,14 @@
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
   .logo { font-weight:700; font-size:1.05em; color:#fff; }
   .lang { display:flex; gap:6px; border:1px solid #222; border-radius:10px; padding:4px; font-size:0.75em; }
-  .lang a { color:#777; text-decoration:none; padding:4px 10px; border-radius:7px; }
+  .lang a { color:#777; text-decoration:none; padding:4px 10px; border-radius:7px; cursor:pointer; }
   .lang a.active { background:#222; color:#fff; }
   .hero { display:flex; gap:18px; align-items:center; margin-bottom:22px; }
-  .avatar { width:84px; height:84px; border-radius:14px; object-fit:cover; border:1px solid #222; background:#111; }
+  .avatar { width:84px; height:84px; border-radius:14px; object-fit:cover; border:1px solid #222; background:#111; opacity:0; animation:fadeIn 0.8s ease forwards; animation-delay:0.2s; }
   .hero-text .small { color:#666; font-size:0.8em; margin-bottom:2px; }
   .hero-text h1 { color:#fff; font-size:2.1em; line-height:1.05; letter-spacing:-1px; }
+  .hero-text h1 .type { display:inline-block; }
+  .hero-text h1 .cursor { display:inline-block; width:0.5em; color:#4ade80; animation:blink 1s step-end infinite; }
   .hero-text .status { color:#4ade80; font-size:0.8em; margin-top:4px; }
   .tags { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 24px; }
   .tags span { border:1px solid #222; border-radius:999px; padding:5px 12px; font-size:0.78em; color:#aaa; }
@@ -35,6 +37,8 @@
   footer { margin-top:36px; padding-top:18px; border-top:1px solid #1a1a1a; color:#444; font-size:0.75em; }
   .fade { opacity:0; transform:translateY(14px); animation:fadeUp 0.6s ease forwards; }
   @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn { to { opacity:1; } }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
 </style>
 </head>
 <body>
@@ -42,75 +46,102 @@
   <header class="fade" style="animation-delay:0.05s">
     <div class="logo">cmertnuc</div>
     <div class="lang">
-      <a href="#" class="active">RU</a>
-      <a href="#">EN</a>
-      <a href="#">UA</a>
+      <a id="lang-ru" class="active" onclick="setLang('ru')">RU</a>
+      <a id="lang-en" onclick="setLang('en')">EN</a>
     </div>
   </header>
 
   <div class="hero fade" style="animation-delay:0.15s">
     <img src="avatar.png" class="avatar" alt="avatar">
     <div class="hero-text">
-      <div class="small">osinter</div>
-      <h1>Cmertnuc</h1>
+      <div class="small" data-ru="osinter" data-en="osinter">osinter</div>
+      <h1><span class="type" id="typed"></span><span class="cursor">_</span></h1>
       <div class="status">● online</div>
     </div>
   </div>
 
   <div class="tags fade" style="animation-delay:0.25s">
-    <span>osint</span>
-    <span>phone lookup</span>
-    <span>python</span>
-    <span>terminal</span>
-    <span>leaked dbs</span>
-    <span>telegram</span>
+    <span data-ru="osint" data-en="osint">osint</span>
+    <span data-ru="поиск номеров" data-en="phone lookup">поиск номеров</span>
+    <span data-ru="ip гео" data-en="ip geo">ip гео</span>
+    <span data-ru="python" data-en="python">python</span>
+    <span data-ru="слитые базы" data-en="leaked dbs">слитые базы</span>
+    <span data-ru="телеграм" data-en="telegram">телеграм</span>
   </div>
 
   <div class="buttons fade" style="animation-delay:0.35s">
     <a href="https://t.me/cmertnuc" target="_blank">Telegram</a>
-    <a href="#projects">Projects</a>
+    <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
   </div>
 
-  <h2 class="fade" style="animation-delay:0.45s">записи</h2>
+  <h2 class="fade" style="animation-delay:0.45s" data-ru="записи" data-en="notes">записи</h2>
 
   <div class="post fade" style="animation-delay:0.5s">
     <div class="post-date">2027-01-01</div>
-    <h3>lookup.py — 25 пунктов</h3>
-    <p>меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе. проверка в тг, osint-ссылки, области, ip-геолокация, массовый прогон, слитые базы 2020–2026 (вес баз разный: от десятков мегабайт до нескольких гигабайт). всё через терминал.</p>
+    <h3 data-ru="lookup.py — 25 пунктов" data-en="lookup.py — 25 items">lookup.py — 25 пунктов</h3>
+    <p data-ru="меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон номеров, слитые базы 2020–2026 (вес от десятков мегабайт до 3+ гб). всё через терминал." data-en="menu with 25 items: phone lookup for russia, ukraine, kazakhstan, belarus and europe, ip geolocation, mass number run, leaked dbs 2020–2026 (size from tens of mb to 3+ gb). all via terminal.">меню на 25 пунктов: пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон номеров, слитые базы 2020–2026 (вес от десятков мегабайт до 3+ гб). всё через терминал.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.6s">
     <div class="post-date">2026-12-28</div>
-    <h3>как работает osint по номерам</h3>
-    <p>номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск.</p>
+    <h3 data-ru="как работает osint по номерам" data-en="how phone osint works">как работает osint по номерам</h3>
+    <p data-ru="номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск." data-en="the number is parsed and normalized, then checked against leaked dbs of different countries and open apis: region, city, carrier, line type, risk score, presence in messengers. each country has its own dictionaries and rules. at the end — telegram check and search links.">номер парсится и нормализуется, потом прогоняется через слитые базы разных стран и открытые api: регион, город, оператор, тип линии, риск-скор, наличие в мессенджерах. для каждой страны свои словари и правила. в конце проверка в тг и ссылки на поиск.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.7s">
     <div class="post-date">2026-12-20</div>
-    <h3>слитые базы</h3>
-    <p>использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал.</p>
+    <h3 data-ru="слитые базы" data-en="leaked dbs">слитые базы</h3>
+    <p data-ru="использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал." data-en="using dbs 2020–2026 for different countries, size from 20 mb to 3+ gb. everything available is gathered in one tool for pc/terminal.">использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал.</p>
   </div>
 
-  <h2 id="projects" class="fade" style="animation-delay:0.8s">проекты</h2>
+  <h2 id="projects" class="fade" style="animation-delay:0.8s" data-ru="проекты" data-en="projects">проекты</h2>
 
   <div class="post fade" style="animation-delay:0.85s">
     <h3>lookup.py <span style="color:#555">/ osint</span></h3>
-    <p>25 пунктов: номера, ip, голосовые, монитор, deep-lookup, массовый прогон, слитые базы.</p>
+    <p data-ru="25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы." data-en="25 items: phone numbers by country, ip geolocation, mass run, leaked dbs.">25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.9s">
     <h3>phone osint <span style="color:#555">/ lookup</span></h3>
-    <p>разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
+    <p data-ru="разбор номера по слитым базам + риск-скоринг + поиск в тг." data-en="number lookup via leaked dbs + risk scoring + telegram search.">разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.95s">
     <h3>ip osint <span style="color:#555">/ geo</span></h3>
-    <p>геолокация, провайдер, часовой пояс и местное время по ip.</p>
+    <p data-ru="геолокация, провайдер, часовой пояс и местное время по ip." data-en="geolocation, isp, timezone and local time by ip.">геолокация, провайдер, часовой пояс и местное время по ip.</p>
   </div>
 
   <footer class="fade" style="animation-delay:1s">
     cmertnuc · osint · 2027
   </footer>
 </div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  document.getElementById('lang-ru').classList.remove('active');
+  document.getElementById('lang-en').classList.remove('active');
+  document.getElementById('lang-' + lang).classList.add('active');
+}
+
+// печатающийся ник
+const typed = document.getElementById('typed');
+const text = 'Cmertnuc';
+let i = 0;
+function type() {
+  if (i <= text.length) {
+    typed.textContent = text.slice(0, i);
+    i++;
+    setTimeout(type, 120);
+  } else {
+    // после печати показываем __ и мигаем
+    typed.textContent = text + '__';
+    document.querySelector('.cursor').style.display = 'none';
+  }
+}
+type();
+</script>
 </body>
 </html>
