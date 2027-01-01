@@ -11,14 +11,16 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scrollbar-width:none; -ms-overflow-style:none; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; width:0; height:0; }
-  body { background:#08090a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:32px 18px; font-size:14px; overflow-x:hidden; }
+  body { background:#08090a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:32px 18px; font-size:14px; overflow-x:hidden; position:relative; }
   .bg {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      linear-gradient(135deg, rgba(74,222,128,0.10), transparent 40%),
-      linear-gradient(225deg, rgba(96,165,250,0.08), transparent 45%),
-      linear-gradient(0deg, rgba(168,85,247,0.06), transparent 50%),
-      #08090a;
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background: linear-gradient(120deg, #08090a 0%, #0a1410 25%, #0a0f1a 50%, #120a1a 75%, #08090a 100%);
+    background-size: 300% 300%;
+    animation: flow 12s ease-in-out infinite alternate;
+  }
+  @keyframes flow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
   }
   .wrap { max-width:680px; margin:0 auto; position:relative; }
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; padding-bottom:16px; border-bottom:1px solid #161616; }
@@ -27,7 +29,11 @@
   .lang a { color:#666; text-decoration:none; padding:4px 10px; border-radius:6px; cursor:pointer; }
   .lang a.active { background:#1a1a1a; color:#fff; }
   .hero { display:flex; gap:18px; align-items:center; margin-bottom:26px; }
-  .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; box-shadow:0 0 24px rgba(74,222,128,0.12); }
+  .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; box-shadow:0 0 24px rgba(74,222,128,0.45), 0 0 50px rgba(96,165,250,0.2); animation:glow 3s ease-in-out infinite alternate; }
+  @keyframes glow {
+    0% { box-shadow:0 0 18px rgba(74,222,128,0.35), 0 0 40px rgba(96,165,250,0.15); }
+    100% { box-shadow:0 0 28px rgba(74,222,128,0.65), 0 0 60px rgba(96,165,250,0.3); }
+  }
   .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.3s; }
   .hero-text .small { color:#555; font-size:0.72em; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px; }
   .hero-text h1 { color:#fff; font-size:2em; line-height:1.05; letter-spacing:-1.5px; display:flex; align-items:baseline; gap:3px; font-weight:700; }
@@ -92,19 +98,19 @@
   <div class="post fade" style="animation-delay:0.5s">
     <div class="post-date">2027-01-01</div>
     <h3 data-ru="lookup.py — 25 пунктов" data-en="lookup.py — 25 items">lookup.py — 25 пунктов</h3>
-    <p data-ru="пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026." data-en="phone lookup for russia, ukraine, kazakhstan, belarus and europe, ip geolocation, mass run, leaked dbs 2020–2026.">пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026.</p>
+    <p data-ru="пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026. суммарный вес баз очень большой, всё в одном инструменте под терминал." data-en="phone lookup for russia, ukraine, kazakhstan, belarus and europe, ip geolocation, mass run, leaked dbs 2020–2026. total db weight is huge, all in one terminal tool.">пробив номеров по рф, украине, казахстану, беларуси и европе, ip-геолокация, массовый прогон, слитые базы 2020–2026. суммарный вес баз очень большой, всё в одном инструменте под терминал.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.55s">
     <div class="post-date">2026-12-28</div>
     <h3 data-ru="как работает пробив" data-en="how lookup works">как работает пробив</h3>
-    <p data-ru="номер нормализуется и прогоняется через слитые базы. выдает регион, оператора, тип линии, риск и наличие в тг." data-en="number is normalized and checked against leaked dbs. gives region, carrier, line type, risk and telegram presence.">номер нормализуется и прогоняется через слитые базы. выдает регион, оператора, тип линии, риск и наличие в тг.</p>
+    <p data-ru="номер нормализуется и прогоняется через слитые базы. выдает регион, оператора, тип линии, риск. сразу анализирует все соцсети и мессенджеры: тг, вк, ватсап, инст и другие." data-en="number is normalized and checked against leaked dbs. gives region, carrier, line type, risk. scans all socials and messengers at once: telegram, vk, whatsapp, instagram and more.">номер нормализуется и прогоняется через слитые базы. выдает регион, оператора, тип линии, риск. сразу анализирует все соцсети и мессенджеры: тг, вк, ватсап, инст и другие.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.6s">
     <div class="post-date">2026-12-20</div>
     <h3 data-ru="слитые базы" data-en="leaked dbs">слитые базы</h3>
-    <p data-ru="базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб." data-en="dbs 2020–2026 for different countries, size 20 mb to 3+ gb.">базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб.</p>
+    <p data-ru="базы 2020–2026 по разным странам. суммарный вес очень большой." data-en="dbs 2020–2026 for different countries. total weight is huge.">базы 2020–2026 по разным странам. суммарный вес очень большой.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.65s">
@@ -114,7 +120,7 @@
 
   <div class="post fade" style="animation-delay:0.7s">
     <h3>phone osint <span>/ lookup</span></h3>
-    <p data-ru="разбор номера по базам + риск + поиск в тг." data-en="number lookup via dbs + risk + telegram search.">разбор номера по базам + риск + поиск в тг.</p>
+    <p data-ru="разбор номера по базам + риск + поиск в соцсетях и тг." data-en="number lookup via dbs + risk + search across socials and telegram.">разбор номера по базам + риск + поиск в соцсетях и тг.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.75s">
