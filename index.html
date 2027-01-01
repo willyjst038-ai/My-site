@@ -70,9 +70,10 @@
   .music-loop.on { color:#ff7a1a; }
   .music-loop svg { width:18px; height:18px; display:block; }
   .music-progress { display:flex; align-items:center; gap:10px; font-size:0.7em; color:#666; flex:1; }
-  .music-bar { flex:1; height:3px; background:#222; border-radius:2px; position:relative; cursor:pointer; touch-action:none; }
-  .music-bar-fill { width:0%; height:100%; background:#4ade80; border-radius:2px; pointer-events:none; }
-  .music-bar-knob { position:absolute; top:50%; left:0%; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px rgba(74,222,128,0.8); pointer-events:none; }
+  .music-bar { flex:1; height:28px; display:flex; align-items:center; position:relative; cursor:pointer; touch-action:none; }
+  .music-bar-track { position:absolute; left:0; right:0; height:4px; background:#222; border-radius:2px; }
+  .music-bar-fill { position:absolute; left:0; top:50%; transform:translateY(-50%); width:0%; height:4px; background:#4ade80; border-radius:2px; pointer-events:none; }
+  .music-bar-knob { position:absolute; top:50%; left:0%; transform:translate(-50%,-50%); width:18px; height:18px; border-radius:50%; background:#4ade80; box-shadow:0 0 10px rgba(74,222,128,0.9); pointer-events:none; }
 </style>
 </head>
 <body>
@@ -141,6 +142,7 @@
         <div class="music-progress">
           <span id="music-cur">0:00</span>
           <div class="music-bar" id="music-bar">
+            <div class="music-bar-track"></div>
             <div class="music-bar-fill" id="music-fill"></div>
             <div class="music-bar-knob" id="music-knob"></div>
           </div>
