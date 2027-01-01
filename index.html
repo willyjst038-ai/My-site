@@ -244,7 +244,7 @@ function updateUI() {
 
 playBtn.addEventListener('click', (e) => {
   e.preventDefault();
-  if (audio.paused) { audio.play(); playBtn.textContent = '⏸'; }
+  if (audio.paused) { audio.play(); playBtn.textContent = '❚❚'; }
   else { audio.pause(); playBtn.textContent = '▶'; }
   playBtn.blur();
 });
