@@ -8,8 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scrollbar-width:none; }
-  html::-webkit-scrollbar { display:none; }
+  html { scrollbar-width:thin; scrollbar-color:#222 #0a0a0a; }
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:#0a0a0a; }
+  ::-webkit-scrollbar-thumb { background:#222; border-radius:2px; }
   body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:28px 20px; font-size:14px; }
   .wrap { max-width:720px; margin:0 auto; }
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
@@ -18,11 +20,11 @@
   .lang a { color:#777; text-decoration:none; padding:4px 10px; border-radius:7px; cursor:pointer; }
   .lang a.active { background:#222; color:#fff; }
   .hero { display:flex; gap:18px; align-items:center; margin-bottom:22px; }
-  .avatar { width:84px; height:84px; border-radius:14px; object-fit:cover; border:1px solid #222; background:#111; opacity:0; animation:fadeIn 0.8s ease forwards; animation-delay:0.2s; }
+  .avatar-wrap { width:84px; height:84px; border-radius:14px; overflow:hidden; background:#000; border:1px solid #222; position:relative; }
+  .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.4s; }
   .hero-text .small { color:#666; font-size:0.8em; margin-bottom:2px; }
-  .hero-text h1 { color:#fff; font-size:2.1em; line-height:1.05; letter-spacing:-1px; }
-  .hero-text h1 .type { display:inline-block; }
-  .hero-text h1 .cursor { display:inline-block; width:0.5em; color:#4ade80; animation:blink 1s step-end infinite; }
+  .hero-text h1 { color:#fff; font-size:2.1em; line-height:1.05; letter-spacing:-1px; display:flex; align-items:baseline; gap:4px; }
+  .hero-text h1 .cursor { display:inline-block; color:#4ade80; animation:blink 1s step-end infinite; }
   .hero-text .status { color:#4ade80; font-size:0.8em; margin-top:4px; }
   .tags { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 24px; }
   .tags span { border:1px solid #222; border-radius:999px; padding:5px 12px; font-size:0.78em; color:#aaa; }
@@ -52,10 +54,12 @@
   </header>
 
   <div class="hero fade" style="animation-delay:0.15s">
-    <img src="avatar.png" class="avatar" alt="avatar">
+    <div class="avatar-wrap">
+      <img src="avatar.png" class="avatar" alt="avatar">
+    </div>
     <div class="hero-text">
       <div class="small" data-ru="osinter" data-en="osinter">osinter</div>
-      <h1><span class="type" id="typed"></span><span class="cursor">_</span></h1>
+      <h1>Cmertnuc<span class="cursor">__</span></h1>
       <div class="status">● online</div>
     </div>
   </div>
@@ -64,9 +68,7 @@
     <span data-ru="osint" data-en="osint">osint</span>
     <span data-ru="поиск номеров" data-en="phone lookup">поиск номеров</span>
     <span data-ru="ip гео" data-en="ip geo">ip гео</span>
-    <span data-ru="python" data-en="python">python</span>
     <span data-ru="слитые базы" data-en="leaked dbs">слитые базы</span>
-    <span data-ru="телеграм" data-en="telegram">телеграм</span>
   </div>
 
   <div class="buttons fade" style="animation-delay:0.35s">
@@ -74,7 +76,7 @@
     <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
   </div>
 
-  <h2 class="fade" style="animation-delay:0.45s" data-ru="записи" data-en="notes">записи</h2>
+  <h2 id="projects" class="fade" style="animation-delay:0.45s" data-ru="записи и проекты" data-en="notes & projects">записи и проекты</h2>
 
   <div class="post fade" style="animation-delay:0.5s">
     <div class="post-date">2027-01-01</div>
@@ -94,24 +96,22 @@
     <p data-ru="использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал." data-en="using dbs 2020–2026 for different countries, size from 20 mb to 3+ gb. everything available is gathered in one tool for pc/terminal.">использую базы 2020–2026 по разным странам, вес от 20 мб до 3+ гб. всё, что есть в сети, собрано в один инструмент под пк/терминал.</p>
   </div>
 
-  <h2 id="projects" class="fade" style="animation-delay:0.8s" data-ru="проекты" data-en="projects">проекты</h2>
-
-  <div class="post fade" style="animation-delay:0.85s">
+  <div class="post fade" style="animation-delay:0.8s">
     <h3>lookup.py <span style="color:#555">/ osint</span></h3>
     <p data-ru="25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы." data-en="25 items: phone numbers by country, ip geolocation, mass run, leaked dbs.">25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.9s">
+  <div class="post fade" style="animation-delay:0.85s">
     <h3>phone osint <span style="color:#555">/ lookup</span></h3>
     <p data-ru="разбор номера по слитым базам + риск-скоринг + поиск в тг." data-en="number lookup via leaked dbs + risk scoring + telegram search.">разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
   </div>
 
-  <div class="post fade" style="animation-delay:0.95s">
+  <div class="post fade" style="animation-delay:0.9s">
     <h3>ip osint <span style="color:#555">/ geo</span></h3>
     <p data-ru="геолокация, провайдер, часовой пояс и местное время по ip." data-en="geolocation, isp, timezone and local time by ip.">геолокация, провайдер, часовой пояс и местное время по ip.</p>
   </div>
 
-  <footer class="fade" style="animation-delay:1s">
+  <footer class="fade" style="animation-delay:0.95s">
     cmertnuc · osint · 2027
   </footer>
 </div>
@@ -125,23 +125,6 @@ function setLang(lang) {
   document.getElementById('lang-en').classList.remove('active');
   document.getElementById('lang-' + lang).classList.add('active');
 }
-
-// печатающийся ник
-const typed = document.getElementById('typed');
-const text = 'Cmertnuc';
-let i = 0;
-function type() {
-  if (i <= text.length) {
-    typed.textContent = text.slice(0, i);
-    i++;
-    setTimeout(type, 120);
-  } else {
-    // после печати показываем __ и мигаем
-    typed.textContent = text + '__';
-    document.querySelector('.cursor').style.display = 'none';
-  }
-}
-type();
 </script>
 </body>
 </html>
