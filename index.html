@@ -54,15 +54,19 @@
   /* ПАСХАЛКА */
   #egg { position:fixed; inset:0; z-index:9999; background:#000; display:none; align-items:center; justify-content:center; overflow:hidden; font-family:'JetBrains Mono', monospace; }
   #egg.active { display:flex; }
-  #egg-img-eye, #egg-img-sil { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.3s; }
-  #egg-img-eye.show, #egg-img-sil.show { opacity:1; }
-  #egg-text { position:absolute; color:#fff; font-size:1.6em; letter-spacing:4px; text-transform:uppercase; z-index:2; animation:eggBlink 0.6s step-end infinite; }
+  #egg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.15s; }
+  #egg-img.show { opacity:1; }
+  #egg-img.red { filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.85) contrast(1.2); }
+  #egg-text { position:absolute; bottom:22%; left:0; right:0; text-align:center; color:#fff; font-size:1.2em; letter-spacing:3px; text-transform:uppercase; z-index:2; animation:eggBlink 0.5s step-end infinite; }
+  #egg-text.red { color:#ff2a2a; }
   @keyframes eggBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
-  #egg-white { position:absolute; inset:0; background:#fff; z-index:3; opacity:0; pointer-events:none; }
-  #egg-white.flash { animation:eggWhite 0.4s ease; }
-  @keyframes eggWhite { 0% { opacity:0; } 50% { opacity:1; } 100% { opacity:0; } }
   #egg-red { position:absolute; inset:0; background:#d40000; z-index:1; opacity:0; transition:opacity 0.1s; }
   #egg-red.show { opacity:1; }
+  #egg-sil { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; opacity:0; transition:opacity 0.3s; }
+  #egg-sil.show { opacity:1; }
+  #egg-white { position:absolute; inset:0; background:#fff; z-index:3; opacity:0; pointer-events:none; }
+  #egg-white.flash { animation:eggWhite 0.35s ease; }
+  @keyframes eggWhite { 0% { opacity:0; } 50% { opacity:1; } 100% { opacity:0; } }
 </style>
 </head>
 <body>
@@ -159,8 +163,8 @@
 <!-- ПАСХАЛКА -->
 <div id="egg">
   <div id="egg-red"></div>
-  <img id="egg-img-eye" src="eye.png" alt="">
-  <img id="egg-img-sil" src="silhouette.png" alt="">
+  <img id="egg-img" src="eye.png" alt="">
+  <img id="egg-sil" src="silhouette.png" alt="">
   <div id="egg-text">ВАС ЗАМЕТИЛИ</div>
   <div id="egg-white"></div>
 </div>
@@ -176,7 +180,6 @@ function setLang(lang) {
   document.getElementById('lang-' + lang).classList.add('active');
 }
 
-// появление при скролле
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -187,7 +190,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// онлайн-счётчик
 const onlineEl = document.getElementById('online-count');
 let current = 5;
 function updateOnline() {
@@ -202,7 +204,6 @@ function updateOnline() {
 updateOnline();
 setInterval(updateOnline, 3500);
 
-// дата
 const upd = document.getElementById('upd');
 const now = new Date();
 const dd = String(now.getDate()).padStart(2,'0');
@@ -225,35 +226,48 @@ function countClick() {
 
 function startEgg() {
   const egg = document.getElementById('egg');
-  const eye = document.getElementById('egg-img-eye');
-  const sil = document.getElementById('egg-img-sil');
+  const img = document.getElementById('egg-img');
+  const sil = document.getElementById('egg-sil');
   const red = document.getElementById('egg-red');
   const white = document.getElementById('egg-white');
+  const text = document.getElementById('egg-text');
   const audio = document.getElementById('egg-audio');
 
   egg.classList.add('active');
   try { audio.currentTime = 0; audio.play(); } catch(e) {}
 
-  // 1. глаз
-  eye.classList.add('show');
-  setTimeout(() => {
-    // 2. красная вспышка + силуэт
-    red.classList.add('show');
-    eye.classList.remove('show');
-    sil.classList.add('show');
-  }, 2200);
+  // 1. белый глаз + текст
+  img.classList.add('show');
+  text.classList.add('show');
 
-  // 3. белая вспышка
-  setTimeout(() => { white.classList.add('flash'); }, 4000);
-  setTimeout(() => { white.classList.remove('flash'); }, 4500);
+  // 2. красный глаз (мигает)
+  setTimeout(() => {
+    img.classList.add('red');
+    text.classList.add('red');
+  }, 1500);
+
+  // 3. красный фон + силуэт
+  setTimeout(() => {
+    img.classList.remove('show');
+    text.style.display = 'none';
+    red.classList.add('show');
+    sil.classList.add('show');
+  }, 3000);
+
+  // 4. белая вспышка
+  setTimeout(() => { white.classList.add('flash'); }, 4500);
+  setTimeout(() => { white.classList.remove('flash'); }, 4900);
 
   // конец
   setTimeout(() => {
     egg.classList.remove('active');
-    red.classList.remove('show');
+    img.classList.remove('show', 'red');
     sil.classList.remove('show');
+    red.classList.remove('show');
+    text.style.display = '';
+    text.classList.remove('red');
     try { audio.pause(); } catch(e) {}
-  }, 5500);
+  }, 5800);
 }
 </script>
 </body>
