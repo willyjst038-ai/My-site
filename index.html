@@ -8,36 +8,40 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scrollbar-width:thin; scrollbar-color:#1a1a1a #0a0a0a; }
-  ::-webkit-scrollbar { width:1px; height:1px; }
+  html { scrollbar-width:thin; scrollbar-color:#151515 #0a0a0a; }
+  ::-webkit-scrollbar { width:0.5px; }
   ::-webkit-scrollbar-track { background:transparent; }
   ::-webkit-scrollbar-thumb { background:#222; border-radius:1px; }
-  body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:28px 20px; font-size:14px; }
-  .wrap { max-width:720px; margin:0 auto; }
-  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
-  .logo { font-weight:700; font-size:1.05em; color:#fff; }
-  .lang { display:flex; gap:6px; border:1px solid #222; border-radius:10px; padding:4px; font-size:0.75em; }
-  .lang a { color:#777; text-decoration:none; padding:4px 10px; border-radius:7px; cursor:pointer; }
-  .lang a.active { background:#222; color:#fff; }
-  .hero { display:flex; gap:18px; align-items:center; margin-bottom:22px; }
-  .avatar-wrap { width:84px; height:84px; border-radius:14px; overflow:hidden; background:#000; border:1px solid #222; position:relative; }
-  .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.4s; }
-  .hero-text .small { color:#666; font-size:0.8em; margin-bottom:2px; }
-  .hero-text h1 { color:#fff; font-size:2.1em; line-height:1.05; letter-spacing:-1px; display:flex; align-items:baseline; gap:2px; }
-  .hero-text h1 .cursor { display:inline-block; color:#4ade80; animation:blink 1s step-end infinite; }
-  .hero-text .status { color:#4ade80; font-size:0.8em; margin-top:4px; }
-  .tags { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 24px; }
-  .tags span { border:1px solid #222; border-radius:999px; padding:5px 12px; font-size:0.78em; color:#aaa; }
-  .buttons { display:flex; gap:10px; margin-bottom:26px; }
-  .buttons a { flex:1; text-align:center; border:1px solid #222; border-radius:999px; padding:12px; color:#fff; text-decoration:none; font-size:0.9em; }
-  .buttons a:hover { border-color:#444; }
-  h2 { font-size:0.8em; color:#666; margin-bottom:12px; text-transform:uppercase; letter-spacing:1.5px; }
-  .post { border:1px solid #1a1a1a; border-radius:12px; padding:16px; margin-bottom:12px; background:#0d0d0d; }
-  .post-date { color:#444; font-size:0.72em; margin-bottom:4px; }
-  .post h3 { color:#fff; font-size:0.98em; margin-bottom:6px; }
-  .post p { color:#888; font-size:0.86em; }
-  footer { margin-top:36px; padding-top:18px; border-top:1px solid #1a1a1a; color:#444; font-size:0.75em; }
-  .fade { opacity:0; transform:translateY(14px); animation:fadeUp 0.6s ease forwards; }
+  body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:32px 18px; font-size:14px; }
+  .wrap { max-width:680px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; padding-bottom:16px; border-bottom:1px solid #161616; }
+  .logo { font-weight:700; font-size:1em; color:#fff; letter-spacing:-0.5px; }
+  .lang { display:flex; gap:2px; border:1px solid #1c1c1c; border-radius:9px; padding:3px; font-size:0.72em; }
+  .lang a { color:#666; text-decoration:none; padding:4px 10px; border-radius:6px; cursor:pointer; transition:0.15s; }
+  .lang a.active { background:#1a1a1a; color:#fff; }
+  .hero { display:flex; gap:18px; align-items:center; margin-bottom:26px; }
+  .avatar-wrap { width:76px; height:76px; border-radius:16px; overflow:hidden; background:#000; border:1px solid #1e1e1e; }
+  .avatar { width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1s ease forwards; animation-delay:0.3s; }
+  .hero-text .small { color:#555; font-size:0.72em; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:4px; }
+  .hero-text h1 { color:#fff; font-size:2em; line-height:1.05; letter-spacing:-1.5px; display:flex; align-items:baseline; gap:3px; font-weight:700; }
+  .hero-text h1 .cursor { color:#4ade80; animation:blink 1s step-end infinite; font-weight:400; }
+  .hero-text .status { color:#4ade80; font-size:0.75em; margin-top:6px; display:flex; align-items:center; gap:6px; }
+  .hero-text .status::before { content:""; width:6px; height:6px; background:#4ade80; border-radius:50%; }
+  .tags { display:flex; flex-wrap:wrap; gap:7px; margin:20px 0 26px; }
+  .tags span { border:1px solid #1a1a1a; border-radius:999px; padding:5px 12px; font-size:0.74em; color:#888; }
+  .buttons { display:flex; gap:8px; margin-bottom:32px; }
+  .buttons a { flex:1; text-align:center; border:1px solid #1a1a1a; border-radius:999px; padding:11px; color:#fff; text-decoration:none; font-size:0.85em; transition:0.15s; }
+  .buttons a:hover { border-color:#333; background:#111; }
+  .section-title { font-size:0.72em; color:#555; margin-bottom:14px; text-transform:uppercase; letter-spacing:2px; display:flex; align-items:center; gap:10px; }
+  .section-title::after { content:""; flex:1; height:1px; background:#161616; }
+  .post { border:1px solid #161616; border-radius:12px; padding:16px 18px; margin-bottom:10px; background:#0d0d0d; transition:0.15s; }
+  .post:hover { border-color:#2a2a2a; }
+  .post-date { color:#444; font-size:0.68em; margin-bottom:5px; letter-spacing:1px; }
+  .post h3 { color:#fff; font-size:0.95em; margin-bottom:6px; font-weight:700; }
+  .post h3 span { color:#555; font-weight:400; }
+  .post p { color:#888; font-size:0.84em; line-height:1.55; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid #161616; color:#444; font-size:0.7em; text-align:center; letter-spacing:1px; }
+  .fade { opacity:0; transform:translateY(12px); animation:fadeUp 0.6s ease forwards; }
   @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
   @keyframes fadeIn { to { opacity:1; } }
   @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
@@ -58,17 +62,17 @@
       <img src="avatar.png" class="avatar" alt="avatar">
     </div>
     <div class="hero-text">
-      <div class="small" data-ru="osinter" data-en="osinter">osinter</div>
+      <div class="small" data-ru="osint" data-en="osint">osint</div>
       <h1>Cmertnuc<span class="cursor">__</span></h1>
-      <div class="status">● online</div>
+      <div class="status">online</div>
     </div>
   </div>
 
   <div class="tags fade" style="animation-delay:0.25s">
-    <span data-ru="osint" data-en="osint">osint</span>
-    <span data-ru="поиск номеров" data-en="phone lookup">поиск номеров</span>
+    <span data-ru="номера" data-en="numbers">номера</span>
     <span data-ru="ip гео" data-en="ip geo">ip гео</span>
     <span data-ru="слитые базы" data-en="leaked dbs">слитые базы</span>
+    <span data-ru="пробив" data-en="lookup">пробив</span>
   </div>
 
   <div class="buttons fade" style="animation-delay:0.35s">
@@ -76,7 +80,7 @@
     <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
   </div>
 
-  <h2 id="projects" class="fade" style="animation-delay:0.45s" data-ru="записи и проекты" data-en="notes & projects">записи и проекты</h2>
+  <div id="projects" class="section-title fade" style="animation-delay:0.45s" data-ru="записи и проекты" data-en="notes & projects">записи и проекты</div>
 
   <div class="post fade" style="animation-delay:0.5s">
     <div class="post-date">2027-01-01</div>
@@ -97,22 +101,22 @@
   </div>
 
   <div class="post fade" style="animation-delay:0.65s">
-    <h3>lookup.py <span style="color:#555">/ osint</span></h3>
+    <h3>lookup.py <span>/ osint</span></h3>
     <p data-ru="25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы." data-en="25 items: phone numbers by country, ip geolocation, mass run, leaked dbs.">25 пунктов: номера по странам, ip-геолокация, массовый прогон, слитые базы.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.7s">
-    <h3>phone osint <span style="color:#555">/ lookup</span></h3>
+    <h3>phone osint <span>/ lookup</span></h3>
     <p data-ru="разбор номера по слитым базам + риск-скоринг + поиск в тг." data-en="number lookup via leaked dbs + risk scoring + telegram search.">разбор номера по слитым базам + риск-скоринг + поиск в тг.</p>
   </div>
 
   <div class="post fade" style="animation-delay:0.75s">
-    <h3>ip osint <span style="color:#555">/ geo</span></h3>
+    <h3>ip osint <span>/ geo</span></h3>
     <p data-ru="геолокация, провайдер, часовой пояс и местное время по ip." data-en="geolocation, isp, timezone and local time by ip.">геолокация, провайдер, часовой пояс и местное время по ip.</p>
   </div>
 
   <footer class="fade" style="animation-delay:0.8s">
-    cmertnuc · osint · 2027
+    cmertnuc · 2027
   </footer>
 </div>
 
