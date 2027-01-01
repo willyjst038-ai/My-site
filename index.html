@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <title>Cmertnuc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -13,21 +11,16 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scrollbar-width:none; -ms-overflow-style:none; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display:none; width:0; height:0; }
-  body {
+  body { background:#08090a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:32px 18px; font-size:14px; overflow-x:hidden; }
+  .bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background:
-      radial-gradient(1200px 600px at 10% 0%, rgba(74,222,128,0.10), transparent 60%),
-      radial-gradient(1000px 600px at 90% 20%, rgba(96,165,250,0.08), transparent 60%),
-      radial-gradient(1000px 600px at 50% 100%, rgba(168,85,247,0.07), transparent 60%),
+      linear-gradient(135deg, rgba(74,222,128,0.10), transparent 40%),
+      linear-gradient(225deg, rgba(96,165,250,0.08), transparent 45%),
+      linear-gradient(0deg, rgba(168,85,247,0.06), transparent 50%),
       #08090a;
-    background-attachment: scroll;
-    color:#e5e5e5;
-    font-family:'JetBrains Mono', monospace;
-    line-height:1.6;
-    padding:32px 18px;
-    font-size:14px;
-    overflow-x:hidden;
   }
-  .wrap { max-width:680px; margin:0 auto; }
+  .wrap { max-width:680px; margin:0 auto; position:relative; }
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:36px; padding-bottom:16px; border-bottom:1px solid #161616; }
   .logo { font-weight:700; font-size:1em; color:#fff; }
   .lang { display:flex; gap:2px; border:1px solid #1c1c1c; border-radius:9px; padding:3px; font-size:0.72em; }
@@ -45,18 +38,9 @@
   .tags span { border:1px solid #1a1a1a; border-radius:999px; padding:5px 12px; font-size:0.74em; color:#888; }
   .buttons { display:flex; gap:8px; margin-bottom:32px; }
   .buttons a { flex:1; text-align:center; border:1px solid #1a1a1a; border-radius:999px; padding:11px; color:#fff; text-decoration:none; font-size:0.85em; }
-  .buttons a:hover { border-color:#333; background:#111; }
   .section-title { font-size:0.72em; color:#555; margin-bottom:14px; text-transform:uppercase; letter-spacing:2px; display:flex; align-items:center; gap:10px; }
   .section-title::after { content:""; flex:1; height:1px; background:#161616; }
-  .post {
-    position:relative;
-    border:1px solid #161616;
-    border-radius:12px;
-    padding:18px 18px 18px 20px;
-    margin-bottom:10px;
-    background: linear-gradient(145deg, rgba(13,13,13,0.95), rgba(10,10,10,0.95));
-    overflow:hidden;
-  }
+  .post { position:relative; border:1px solid #161616; border-radius:12px; padding:18px 18px 18px 20px; margin-bottom:10px; background:#0d0d0d; overflow:hidden; }
   .post::before { content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:#1f1f1f; }
   .post-date { color:#555; font-size:0.68em; margin-bottom:6px; letter-spacing:1px; }
   .post h3 { color:#fff; font-size:0.96em; margin-bottom:6px; font-weight:700; }
@@ -70,6 +54,7 @@
 </style>
 </head>
 <body>
+<div class="bg"></div>
 <div class="wrap">
   <header class="fade" style="animation-delay:0.05s">
     <div class="logo">cmertnuc</div>
