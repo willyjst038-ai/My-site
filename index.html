@@ -3,73 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cmertnuc</title>
+<title>cmertnuc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #08090a;
-    color: #e8e8e8;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    min-height: 100vh;
-    padding: 40px 20px;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-  .logo { font-weight: 700; font-size: 1.4em; letter-spacing: 1px; }
-  .badge { background: #0f2b18; color: #42d392; padding: 4px 12px; border-radius: 12px; font-size: 0.8em; }
-  h1 { font-size: 2.6em; line-height: 1.1; margin-bottom: 12px; }
-  .sub { color: #888; font-size: 1.05em; margin-bottom: 28px; }
-  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 45px; }
-  .links a {
-    background: #14171a; color: #fff; text-decoration: none;
-    padding: 10px 18px; border-radius: 10px; font-size: 0.95em;
-    border: 1px solid #22272c; transition: 0.2s;
-  }
-  .links a:hover { border-color: #42d392; }
-  h2 { font-size: 1.1em; color: #888; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; }
-  .card {
-    background: #0f1214; border: 1px solid #1c2024; border-radius: 14px;
-    padding: 20px; margin-bottom: 16px;
-  }
-  .card h3 { font-size: 1.2em; margin-bottom: 6px; }
-  .card p { color: #999; font-size: 0.95em; }
-  .footer { margin-top: 50px; color: #555; font-size: 0.85em; text-align: center; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0a0a; color:#e5e5e5; font-family:'JetBrains Mono', monospace; line-height:1.6; padding:40px 20px; font-size:14px; }
+  .wrap { max-width:640px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding-bottom:16px; border-bottom:1px solid #1a1a1a; }
+  .logo { font-weight:700; font-size:1.1em; color:#fff; letter-spacing:-0.5px; }
+  .status { color:#4ade80; font-size:0.8em; }
+  h1 { font-size:2.2em; font-weight:700; line-height:1.15; margin-bottom:16px; color:#fff; letter-spacing:-1px; }
+  .lead { color:#999; font-size:0.95em; margin-bottom:28px; }
+  .links { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:36px; }
+  .links a { color:#ccc; text-decoration:none; padding:6px 14px; border:1px solid #222; border-radius:6px; font-size:0.85em; transition:0.15s; }
+  .links a:hover { border-color:#444; color:#fff; }
+  h2 { font-size:0.85em; color:#666; margin-bottom:14px; text-transform:uppercase; letter-spacing:1.5px; }
+  .card { background:#0f0f0f; border:1px solid #1a1a1a; border-radius:8px; padding:16px; margin-bottom:10px; transition:0.15s; }
+  .card:hover { border-color:#333; }
+  .card a { color:inherit; text-decoration:none; display:block; }
+  .card h3 { font-size:1em; font-weight:700; color:#fff; margin-bottom:4px; }
+  .card h3 span { color:#555; font-weight:400; }
+  .card p { color:#777; font-size:0.85em; }
+  .card .tags { margin-top:8px; color:#444; font-size:0.78em; }
+  .card .tags span { margin-right:10px; }
+  .post { margin-bottom:28px; }
+  .post-date { color:#444; font-size:0.75em; margin-bottom:4px; }
+  .post h3 { color:#fff; font-size:1em; font-weight:700; margin-bottom:6px; }
+  .post p { color:#888; font-size:0.9em; }
+  .post a { color:#60a5fa; text-decoration:none; font-size:0.85em; }
+  footer { margin-top:48px; padding-top:24px; border-top:1px solid #1a1a1a; color:#444; font-size:0.8em; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
+  <header>
     <div class="logo">cmertnuc</div>
-    <div class="badge">● online</div>
-  </div>
+    <div class="status">● online</div>
+  </header>
 
-  <h1>пишу код и делаю всякое</h1>
-  <p class="sub">Python, Telegram-боты, OSINT-скрипты. Всё, что я собираю, лежит тут.</p>
+  <h1>osint<br>и всякое про номера</h1>
+  <p class="lead">пишу на python, собираю скрипты для пробива и разбора номеров, ip и не только. без понтов, просто то что работает.</p>
 
   <div class="links">
-    <a href="https://t.me/enjieos" target="_blank">Telegram</a>
-    <a href="https://github.com/willyjst038-ai" target="_blank">GitHub</a>
-    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">Source</a>
+    <a href="https://t.me/enjieos" target="_blank">telegram</a>
+    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">github</a>
   </div>
 
-  <h2>Проекты</h2>
+  <h2>записи</h2>
+
+  <div class="post">
+    <div class="post-date">2027-01-01</div>
+    <h3>lookup.py — что умеет</h3>
+    <p>меню на 23 пункта: пробив российских, украинских, казахстанских и белорусских номеров через dadata и ipqs, проверка в тг, osint-ссылки, области украины, выгрузка голосовых из чата, монитор онлайна, ip osint, массовый прогон. всё через терминал.</p>
+    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">смотреть →</a>
+  </div>
+
+  <div class="post">
+    <div class="post-date">2026-12-28</div>
+    <h3>как работает osint по номерам</h3>
+    <p>номер парсится через phonenumbers, потом прогоняется через dadata (регион, город, оператор) и ipqs (риск, спам, voip). для украинских — словарь операторов по коду. для казахстана и беларуси — свои словари. дальше проверка в телеграме через t.me/+номер.</p>
+  </div>
+
+  <div class="post">
+    <div class="post-date">2026-12-20</div>
+    <h3>ссылки которые юзаю</h3>
+    <p>ip-api.com для ip, t.me/+номер для тг, truecaller для поиска по номеру, dadata для ru-номеров. ничего секретного, всё в открытом доступе.</p>
+  </div>
+
+  <h2>проекты</h2>
 
   <div class="card">
-    <h3>lookup.py — OSINT-скрипт</h3>
-    <p>Пробив номеров, IP, голосовых в Telegram, онлайн-мониторинг. 23 пункта в меню.</p>
+    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">
+      <h3>lookup.py <span>/ osint</span></h3>
+      <p>меню на 23 пункта: номера, ip, голосовые, монитор, deep-lookup.</p>
+      <div class="tags"><span>python</span><span>telethon</span><span>dadata</span><span>ipqs</span></div>
+    </a>
   </div>
 
   <div class="card">
-    <h3>ai_bot.py — Telegram-бот с ИИ</h3>
-    <p>Автоответчик в ЛС: помнит контекст, держит стиль, отвечает по очереди.</p>
+    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">
+      <h3>phone osint <span>/ lookup</span></h3>
+      <p>разбор номера по базе dadata + риск-скоринг ipqs + поиск в тг.</p>
+      <div class="tags"><span>python</span><span>requests</span><span>phonenumbers</span></div>
+    </a>
   </div>
 
   <div class="card">
-    <h3>voice23.py — выгрузка голосовых</h3>
-    <p>Собирает все голосовые из чата и пересылает в Избранное от старых к новым.</p>
+    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">
+      <h3>ip osint <span>/ geo</span></h3>
+      <p>геолокация, провайдер, часовой пояс и местное время по ip.</p>
+      <div class="tags"><span>ip-api</span><span>python</span></div>
+    </a>
   </div>
 
-  <div class="footer">© Cmertnuc</div>
+  <footer>
+    cmertnuc · osint &amp; scripts · 2027
+  </footer>
 </div>
 </body>
 </html>
