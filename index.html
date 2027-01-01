@@ -3,19 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Твой ник</title>
+<title>Cmertnuc</title>
 <style>
-  body { margin:0; background:#0a0a0a; color:#fff; font-family:Arial,sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:20px; }
-  h1 { font-size:2.5em; margin-bottom:10px; }
-  p { color:#aaa; font-size:1.2em; }
-  .tag { color:#e63946; letter-spacing:4px; font-size:0.8em; margin-bottom:20px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #08090a;
+    color: #e8e8e8;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .logo { font-weight: 700; font-size: 1.4em; letter-spacing: 1px; }
+  .badge { background: #0f2b18; color: #42d392; padding: 4px 12px; border-radius: 12px; font-size: 0.8em; }
+  h1 { font-size: 2.6em; line-height: 1.1; margin-bottom: 12px; }
+  .sub { color: #888; font-size: 1.05em; margin-bottom: 28px; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 45px; }
+  .links a {
+    background: #14171a; color: #fff; text-decoration: none;
+    padding: 10px 18px; border-radius: 10px; font-size: 0.95em;
+    border: 1px solid #22272c; transition: 0.2s;
+  }
+  .links a:hover { border-color: #42d392; }
+  h2 { font-size: 1.1em; color: #888; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; }
+  .card {
+    background: #0f1214; border: 1px solid #1c2024; border-radius: 14px;
+    padding: 20px; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1.2em; margin-bottom: 6px; }
+  .card p { color: #999; font-size: 0.95em; }
+  .footer { margin-top: 50px; color: #555; font-size: 0.85em; text-align: center; }
 </style>
 </head>
 <body>
-<div>
-  <div class="tag">HELLO THERE</div>
-  <h1>I am Твой Ник,<br>I code for life.</h1>
-  <p>тут будет твой текст</p>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">cmertnuc</div>
+    <div class="badge">● online</div>
+  </div>
+
+  <h1>пишу код и делаю всякое</h1>
+  <p class="sub">Python, Telegram-боты, OSINT-скрипты. Всё, что я собираю, лежит тут.</p>
+
+  <div class="links">
+    <a href="https://t.me/enjieos" target="_blank">Telegram</a>
+    <a href="https://github.com/willyjst038-ai" target="_blank">GitHub</a>
+    <a href="https://github.com/willyjst038-ai/My-site" target="_blank">Source</a>
+  </div>
+
+  <h2>Проекты</h2>
+
+  <div class="card">
+    <h3>lookup.py — OSINT-скрипт</h3>
+    <p>Пробив номеров, IP, голосовых в Telegram, онлайн-мониторинг. 23 пункта в меню.</p>
+  </div>
+
+  <div class="card">
+    <h3>ai_bot.py — Telegram-бот с ИИ</h3>
+    <p>Автоответчик в ЛС: помнит контекст, держит стиль, отвечает по очереди.</p>
+  </div>
+
+  <div class="card">
+    <h3>voice23.py — выгрузка голосовых</h3>
+    <p>Собирает все голосовые из чата и пересылает в Избранное от старых к новым.</p>
+  </div>
+
+  <div class="footer">© Cmertnuc</div>
 </div>
 </body>
 </html>
